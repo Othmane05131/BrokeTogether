@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#F96832">
+    <title>BrokeTogether 🐷💞 | Othmane & Rada</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'sans-serif'],
+                            display: ['Plus Jakarta Sans', 'sans-serif'],
+                        },
+                        colors: {
+                            coral: {
+                                50: '#FFF5F0',
+                                100: '#FDE8DC',
+                                200: '#FCD6C2',
+                                400: '#FF8559',
+                                500: '#F96832',
+                                600: '#E2531E',
+                            }
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+    <style>
+        :root {
+            --bg-canvas: #FFFFFF;
+            --bg-card: #F8F8FA;
+            --bg-peach: #FDE8DC;
+            --bg-peach-deep: #FCD6C2;
+            --border-subtle: #ECECF0;
+            --text-primary: #18181B;
+            --text-secondary: #71717A;
+            --accent-orange: #F96832;
+        }
+        html.dark {
+            --bg-canvas: #0D0D10;
+            --bg-card: #17171C;
+            --bg-peach: #261B17;
+            --bg-peach-deep: #32211B;
+            --border-subtle: #25252C;
+            --text-primary: #FAFAFA;
+            --text-secondary: #9CA3AF;
+            --accent-orange: #F96832;
+        }
+
+        body {
+            background-color: #F4F4F6;
+            color: var(--text-primary);
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        html.dark body {
+            background-color: #050507;
+        }
+
+        #app-shell {
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        @media (min-width: 520px) {
+            body {
+                padding: 18px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: linear-gradient(135deg, #FF944D 0%, #F96832 50%, #D94814 100%);
+            }
+            html.dark body {
+                background: radial-gradient(circle at 30% 20%, #2a1810 0%, #09090B 75%);
+            }
+            #app-shell {
+                max-width: 430px;
+                height: 92vh;
+                height: 92dvh;
+                min-height: 730px;
+                max-height: 890px;
+                border-radius: 46px;
+                box-shadow: 0 32px 70px -12px rgba(0, 0, 0, 0.35), 0 0 0 9px #18181B, 0 0 0 11px rgba(255,255,255,0.22);
+                overflow: hidden;
+            }
+        }
+
+        .soft-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .peach-banner {
+            background: linear-gradient(135deg, var(--bg-peach) 0%, var(--bg-peach-deep) 100%);
+            border-radius: 28px;
+        }
+
+        .text-main { color: var(--text-primary); }
+        .text-muted { color: var(--text-secondary); }
+        .border-subtle { border-color: var(--border-subtle); }
+
+        .safe-top { padding-top: env(safe-area-inset-top, 14px); }
+        .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom, 12px) + 10px); }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .sheet-enter {
+            animation: sheetUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes sheetUp {
+            from { transform: translateY(100%); opacity: 0.6; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .fade-in {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes gentleWiggle {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        .cute-wiggle {
+            animation: gentleWiggle 3.2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- MOBILE APP SHELL -->
+    <div id="app-shell">
+
+        <!-- Toast Notification Banner -->
+        <div id="toast-container" class="absolute top-14 left-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+        <!-- ================================================================= -->
+        <!-- 1. SPLASH / LOADING SCREEN                                        -->
+        <!-- ================================================================= -->
+        <div id="loading-screen" class="absolute inset-0 bg-[var(--bg-canvas)] text-main z-50 flex flex-col items-center justify-center p-6">
+            <div class="w-24 h-24 rounded-[30px] peach-banner flex items-center justify-center shadow-md mb-4 cute-wiggle">
+                <svg viewBox="0 0 120 120" class="w-20 h-20">
+                    <path d="M60 22 C60 15, 70 12, 73 19 C76 12, 86 15, 86 22 C86 30, 73 37, 73 37 C73 37, 60 30, 60 22 Z" fill="#F96832"/>
+                    <circle cx="42" cy="68" r="24" fill="#FFB59E"/>
+                    <ellipse cx="26" cy="48" rx="7" ry="10" transform="rotate(-25 26 48)" fill="#FF9776"/>
+                    <ellipse cx="56" cy="48" rx="7" ry="10" transform="rotate(25 56 48)" fill="#FF9776"/>
+                    <rect x="25" y="58" width="14" height="9" rx="3" fill="#18181B"/>
+                    <rect x="43" y="58" width="14" height="9" rx="3" fill="#18181B"/>
+                    <line x1="39" y1="61" x2="43" y2="61" stroke="#18181B" stroke-width="2.5"/>
+                    <ellipse cx="42" cy="74" rx="9" ry="6.5" fill="#FF8559"/>
+                    <circle cx="39" cy="74" r="1.8" fill="#18181B"/>
+                    <circle cx="45" cy="74" r="1.8" fill="#18181B"/>
+                    <circle cx="78" cy="68" r="24" fill="#FFC7B2"/>
+                    <ellipse cx="64" cy="48" rx="7" ry="10" transform="rotate(-25 64 48)" fill="#FFA485"/>
+                    <ellipse cx="94" cy="48" rx="7" ry="10" transform="rotate(25 94 48)" fill="#FFA485"/>
+                    <path d="M84 44 L94 38 L92 49 Z" fill="#F96832"/>
+                    <path d="M84 44 L76 36 L75 47 Z" fill="#F96832"/>
+                    <circle cx="84" cy="43" r="3" fill="#18181B"/>
+                    <circle cx="71" cy="62" r="2.5" fill="#18181B"/>
+                    <path d="M82 62 Q85 58 88 62" fill="none" stroke="#18181B" stroke-width="2.3" stroke-linecap="round"/>
+                    <ellipse cx="78" cy="74" rx="9" ry="6.5" fill="#FF9776"/>
+                    <circle cx="75" cy="74" r="1.8" fill="#18181B"/>
+                    <circle cx="81" cy="74" r="1.8" fill="#18181B"/>
+                </svg>
+            </div>
+            <h1 class="font-display font-extrabold text-2xl tracking-tight text-main">BrokeTogether<span class="text-coral-500">.</span></h1>
+            <p id="loading-status" class="text-xs text-muted mt-1">Loading Othmane & Rada's profiles...</p>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 2. PROFILE GATE (3 SEPARATE PROFILES + OPTIONAL PIN LOCKS)        -->
+        <!-- ================================================================= -->
+        <div id="profile-gate-view" class="hidden absolute inset-0 z-40 bg-[var(--bg-canvas)] text-main flex flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto no-scrollbar">
+            <div class="pt-2 flex items-center justify-between">
+                <button onclick="openCloudSetupModal()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full soft-card text-[11px] font-semibold text-muted hover:text-main">
+                    <span id="gate-sync-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <span id="gate-sync-text">Device Mode</span>
+                </button>
+                <button onclick="toggleTheme()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full soft-card text-main active:scale-95 transition-transform" aria-label="Toggle Night/Normal Mode">
+                    <i data-lucide="moon" class="w-3.5 h-3.5 hidden dark:block text-coral-400"></i>
+                    <i data-lucide="sun" class="w-3.5 h-3.5 block dark:hidden text-coral-500"></i>
+                    <span class="text-[11px] font-bold" id="gate-theme-label">Normal</span>
+                </button>
+            </div>
+
+            <div class="my-auto py-4">
+                <div class="text-center mb-6">
+                    <div class="w-20 h-20 rounded-[26px] peach-banner mx-auto flex items-center justify-center shadow-xs mb-3 cute-wiggle">
+                        <svg viewBox="0 0 120 120" class="w-16 h-16">
+                            <path d="M60 22 C60 15, 70 12, 73 19 C76 12, 86 15, 86 22 C86 30, 73 37, 73 37 C73 37, 60 30, 60 22 Z" fill="#F96832"/>
+                            <circle cx="42" cy="68" r="24" fill="#FFB59E"/>
+                            <ellipse cx="26" cy="48" rx="7" ry="10" transform="rotate(-25 26 48)" fill="#FF9776"/>
+                            <rect x="25" y="58" width="14" height="9" rx="3" fill="#18181B"/>
+                            <rect x="43" y="58" width="14" height="9" rx="3" fill="#18181B"/>
+                            <line x1="39" y1="61" x2="43" y2="61" stroke="#18181B" stroke-width="2.5"/>
+                            <ellipse cx="42" cy="74" rx="9" ry="6.5" fill="#FF8559"/>
+                            <circle cx="39" cy="74" r="1.8" fill="#18181B"/>
+                            <circle cx="45" cy="74" r="1.8" fill="#18181B"/>
+                            <circle cx="78" cy="68" r="24" fill="#FFC7B2"/>
+                            <ellipse cx="94" cy="48" rx="7" ry="10" transform="rotate(25 94 48)" fill="#FFA485"/>
+                            <path d="M84 44 L94 38 L92 49 Z" fill="#F96832"/>
+                            <path d="M84 44 L76 36 L75 47 Z" fill="#F96832"/>
+                            <circle cx="71" cy="62" r="2.5" fill="#18181B"/>
+                            <path d="M82 62 Q85 58 88 62" fill="none" stroke="#18181B" stroke-width="2.3" stroke-linecap="round"/>
+                            <ellipse cx="78" cy="74" rx="9" ry="6.5" fill="#FF9776"/>
+                            <circle cx="75" cy="74" r="1.8" fill="#18181B"/>
+                            <circle cx="81" cy="74" r="1.8" fill="#18181B"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] font-display font-extrabold uppercase tracking-wider text-coral-500">BrokeTogether 🐷💞</span>
+                    <h1 class="font-display text-2xl font-extrabold tracking-tight text-main mt-0.5">Choose a Profile</h1>
+                    <p class="text-xs text-muted mt-1">3 separate spaces — Shared home, Othmane, or Rada</p>
+                </div>
+
+                <!-- 3 Separate Profile Cards -->
+                <div id="profile-cards-container" class="space-y-3">
+                    <button onclick="requestProfileAccess('shared')" class="w-full p-4 peach-banner border border-coral-500/20 hover:border-coral-500 active:scale-[0.98] transition-all flex items-center justify-between text-left group">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-coral-500 text-white flex items-center justify-center text-xl shadow-xs">
+                                💞
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h2 class="font-display font-extrabold text-base text-main">Shared Home</h2>
+                                    <span id="shared-lock-badge" class="hidden text-coral-600 dark:text-coral-400"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>
+                                </div>
+                                <p class="text-xs text-muted">Groceries, Rent, Gas, Dates & Savings</p>
+                            </div>
+                        </div>
+                        <div class="w-9 h-9 rounded-full bg-white/80 dark:bg-black/30 text-coral-500 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </button>
+
+                    <button onclick="requestProfileAccess('othmane')" class="w-full p-4 soft-card hover:border-coral-500 active:scale-[0.98] transition-all flex items-center justify-between text-left group">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-[#18181B] text-white flex items-center justify-center text-xl shadow-xs">
+                                😎
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h2 class="font-display font-extrabold text-base text-main">Othmane</h2>
+                                    <span id="othmane-lock-badge" class="hidden text-coral-500"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>
+                                </div>
+                                <p class="text-xs text-muted">Personal salary, expenses & private savings</p>
+                            </div>
+                        </div>
+                        <div class="w-9 h-9 rounded-full bg-[var(--bg-canvas)] border border-subtle text-main flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </button>
+
+                    <button onclick="requestProfileAccess('rada')" class="w-full p-4 soft-card hover:border-coral-500 active:scale-[0.98] transition-all flex items-center justify-between text-left group">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-coral-500/15 text-coral-500 flex items-center justify-center text-xl">
+                                🎀
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h2 class="font-display font-extrabold text-base text-main">Rada</h2>
+                                    <span id="rada-lock-badge" class="hidden text-coral-500"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>
+                                </div>
+                                <p class="text-xs text-muted">Personal salary, expenses & private savings</p>
+                            </div>
+                        </div>
+                        <div class="w-9 h-9 rounded-full bg-[var(--bg-canvas)] border border-subtle text-main flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- 4-Digit Optional PIN Pad -->
+                <div id="pin-entry-box" class="hidden soft-card p-5 text-center fade-in">
+                    <div class="flex items-center justify-between mb-2">
+                        <button onclick="cancelPinEntry()" class="text-xs text-muted hover:text-main flex items-center gap-1 font-semibold">
+                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back
+                        </button>
+                        <span id="pin-target-label" class="text-[11px] font-bold uppercase tracking-widest text-coral-500">Enter 4-Digit PIN</span>
+                        <span class="w-10"></span>
+                    </div>
+                    <div class="flex justify-center gap-3 my-4" id="pin-dots">
+                        <span class="w-3.5 h-3.5 rounded-full bg-zinc-300 dark:bg-zinc-700 transition-all"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-zinc-300 dark:bg-zinc-700 transition-all"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-zinc-300 dark:bg-zinc-700 transition-all"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-zinc-300 dark:bg-zinc-700 transition-all"></span>
+                    </div>
+                    <p id="pin-error-msg" class="text-xs text-rose-500 font-semibold h-4 mb-2"></p>
+                    <div class="grid grid-cols-3 gap-2 max-w-[230px] mx-auto">
+                        <button onclick="pressPinDigit('1')" class="py-3 rounded-2xl bg-[var(--bg-canvas)] border border-subtle active:scale-95 font-display font-bold text-base">1</button>
+                        <button onclick="pressPinDigit('2')" class="py-3 rounded-2xl bg-[var(--bg-canvas)] border border-subtle active:scale-95 font-display font-bold text-base">2</button>
+                        <button onclick="pressPinDigit('3')" class="py-3 rounded-2xl bg-[var(--bg-canvas)] border border-subtle active:scale-95 font-display font-bold text-base">3</button>
+                        <button onclick="pressPinDigit('4')" class="py-3 rounded-2xl bg-[var(--bg-canvas)] border border-subtle active:scale-95 font-display font-bold text-base">4</button>
+                        <button onclick="pressPinDigit('5')" class="py-3 rounded-2xl bg-[var(--bg-canvas)] border border-subtle active:scale-95 font-display font-bold text-base">5</button>
+                        <button onclick="pressPinDigit('6')" class="py-3 rounded-2xl bg-[var(--bg-canvas)] border border-subtle active:scale-95 font-display font-bold text-base">6</button>
+                        <button onclick="pressPinDigit('7')" class="py-3 rounded-2xl bg-[var(--bg-canvas)] border border-subtle active:scale-95 font-display font-bold text-base">7</button>
+                        <button onclick="pressPinDigit('8')" class="py-3 rounded-2xl bg-[var(--bg-canvas)] border border-subtle active:scale-95 font-display font-bold text-base">8</button>
+                        <button onclick="pressPinDigit('9')" class="py-3 rounded-2xl bg-[var(--bg-canvas)] border border-subtle active:scale-95 font-display font-bold text-base">9</button>
+                        <span></span>
+                        <button onclick="pressPinDigit('0')" class="py-3 rounded-2xl bg-[var(--bg-canvas)] border border-subtle active:scale-95 font-display font-bold text-base">0</button>
+                        <button onclick="clearPinDigit()" class="py-3 rounded-2xl bg-[var(--bg-canvas)] border border-subtle active:scale-95 flex items-center justify-center text-muted">
+                            <i data-lucide="delete" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center pb-1">
+                <p class="text-[11px] text-muted">Tip: Link both iPhones anytime in <strong>Settings → Sync</strong></p>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 3. MAIN APP INTERFACE                                             -->
+        <!-- ================================================================= -->
+        <div id="main-app-view" class="hidden flex-1 flex flex-col overflow-hidden">
+
+            <!-- TOP HEADER: PROFILE SWITCHER | MONTH | NIGHT/NORMAL MODE -->
+            <header class="px-5 pt-3 pb-2 safe-top shrink-0 z-20 flex items-center justify-between gap-2">
+                <button onclick="openProfileGate()" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full soft-card active:scale-95 transition-transform">
+                    <div id="top-profile-emoji" class="w-7 h-7 rounded-full bg-coral-500 text-white text-xs flex items-center justify-center">
+                        💞
+                    </div>
+                    <div class="text-left leading-tight">
+                        <span id="top-profile-name" class="block text-xs font-display font-extrabold text-main">Shared</span>
+                        <span class="block text-[9px] font-bold text-coral-500">Switch / Lock</span>
+                    </div>
+                </button>
+
+                <div class="flex items-center soft-card rounded-full px-1 py-0.5">
+                    <button onclick="changeMonth(-1)" class="p-1.5 rounded-full text-muted hover:text-main active:scale-90" aria-label="Previous Month">
+                        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <span id="current-month-label" class="px-2 text-[11px] font-display font-bold text-main">Dec 2026</span>
+                    <button onclick="changeMonth(1)" class="p-1.5 rounded-full text-muted hover:text-main active:scale-90" aria-label="Next Month">
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <button onclick="toggleTheme()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full soft-card active:scale-95 transition-all" aria-label="Toggle Night/Normal Mode">
+                    <i data-lucide="moon" class="w-3.5 h-3.5 hidden dark:block text-coral-400"></i>
+                    <i data-lucide="sun" class="w-3.5 h-3.5 block dark:hidden text-coral-500"></i>
+                    <span id="theme-toggle-label" class="text-[11px] font-bold text-main">Normal</span>
+                </button>
+            </header>
+
+            <!-- 3-PROFILE QUICK BAR -->
+            <div class="px-5 pb-2 shrink-0">
+                <div class="grid grid-cols-3 gap-1.5 p-1 rounded-full soft-card">
+                    <button id="profile-pill-shared" onclick="requestProfileAccess('shared')" class="py-2 rounded-full text-xs font-display font-bold bg-coral-500 text-white shadow-xs transition-all flex items-center justify-center gap-1">
+                        <span>Shared 💞</span>
+                        <i id="pill-lock-shared" data-lucide="lock" class="w-3 h-3 hidden"></i>
+                    </button>
+                    <button id="profile-pill-othmane" onclick="requestProfileAccess('othmane')" class="py-2 rounded-full text-xs font-display font-bold text-muted hover:text-main transition-all flex items-center justify-center gap-1">
+                        <span>Othmane 😎</span>
+                        <i id="pill-lock-othmane" data-lucide="lock" class="w-3 h-3 hidden"></i>
+                    </button>
+                    <button id="profile-pill-rada" onclick="requestProfileAccess('rada')" class="py-2 rounded-full text-xs font-display font-bold text-muted hover:text-main transition-all flex items-center justify-center gap-1">
+                        <span>Rada 🎀</span>
+                        <i id="pill-lock-rada" data-lucide="lock" class="w-3 h-3 hidden"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SCROLLABLE MAIN CONTENT -->
+            <main id="mobile-scroll-container" class="flex-1 overflow-y-auto no-scrollbar px-5 pt-1 pb-28 space-y-4">
+
+                <!-- TAB 1: HOME -->
+                <div id="nav-section-home" class="space-y-4 fade-in">
+                    <!-- CLEAN EXPENSE HERO HEADER (REFERENCE STYLE) -->
+                    <div class="soft-card p-5 text-center relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-2">
+                            <span id="hero-profile-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full peach-banner text-[10px] font-extrabold text-coral-600 dark:text-coral-400">
+                                💞 Shared Home Profile
+                            </span>
+                            <button onclick="openSalaryModal()" class="text-[11px] font-display font-bold text-coral-500 hover:underline flex items-center gap-1">
+                                <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+                                <span>Salaries</span>
+                            </button>
+                        </div>
+
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-muted">Total Spent This Month</p>
+                        <h1 id="hero-remaining-amount" class="font-display font-extrabold text-4xl tracking-tight text-main mt-1">
+                            €0
+                        </h1>
+                        <p id="hero-daily-pace" class="text-xs text-muted mt-1">
+                            Safe pace: <strong class="text-main">€0/day</strong> · <span id="stat-3-val">23 days left</span>
+                        </p>
+
+                        <!-- LEFT TO SPEND VS MONTHLY BUDGET + MULTI-COLOR PROGRESS BAR -->
+                        <div class="mt-4 pt-4 border-t border-subtle text-left">
+                            <div class="flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="block text-[11px] font-medium text-muted">Left to spend</span>
+                                    <span id="stat-1-val" class="font-display font-extrabold text-lg text-main">€0</span>
+                                </div>
+                                <div class="text-right">
+                                    <span id="stat-2-label" class="block text-[11px] font-medium text-muted">Monthly budget</span>
+                                    <span id="stat-2-val" class="font-display font-extrabold text-lg text-main">€0</span>
+                                </div>
+                            </div>
+                            <div id="multi-category-bar" class="w-full h-2.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden flex mt-3 gap-0.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- USEFUL COUPLE HELPER: 1-TAP QUICK LOG PRESETS -->
+                    <div class="soft-card p-3.5">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-[11px] font-display font-extrabold uppercase tracking-wider text-muted">Quick Log</span>
+                            <button onclick="openTransactionModal()" class="text-[11px] font-bold text-coral-500">+ Custom</button>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="quickPresetExpense('Groceries', '🛒')" class="p-2.5 rounded-2xl bg-[var(--bg-canvas)] border border-subtle hover:border-coral-500 active:scale-95 transition-all flex flex-col items-center gap-1">
+                                <span class="text-base">🛒</span>
+                                <span class="text-[10px] font-bold text-main truncate w-full text-center">Groceries</span>
+                            </button>
+                            <button onclick="quickPresetExpense('Gas & Fuel', '⛽')" class="p-2.5 rounded-2xl bg-[var(--bg-canvas)] border border-subtle hover:border-coral-500 active:scale-95 transition-all flex flex-col items-center gap-1">
+                                <span class="text-base">⛽</span>
+                                <span class="text-[10px] font-bold text-main truncate w-full text-center">Gas</span>
+                            </button>
+                            <button onclick="quickPresetExpense('Bills & Rent', '🏠')" class="p-2.5 rounded-2xl bg-[var(--bg-canvas)] border border-subtle hover:border-coral-500 active:scale-95 transition-all flex flex-col items-center gap-1">
+                                <span class="text-base">🏠</span>
+                                <span class="text-[10px] font-bold text-main truncate w-full text-center">Bills</span>
+                            </button>
+                            <button onclick="quickPresetExpense('Dates & Food', '🍕')" class="p-2.5 rounded-2xl bg-[var(--bg-canvas)] border border-subtle hover:border-coral-500 active:scale-95 transition-all flex flex-col items-center gap-1">
+                                <span class="text-base">🍕</span>
+                                <span class="text-[10px] font-bold text-main truncate w-full text-center">Food</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="smart-context-card" class="soft-card p-4"></div>
+
+                    <!-- GROUPED CATEGORY SNAPSHOT (REFERENCE STYLE WITH NESTED ITEMS & "LEFT €...") -->
+                    <div class="soft-card p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-extrabold text-sm text-main">Category Breakdown</h3>
+                            <button onclick="switchBottomNav('budgets')" class="text-xs font-bold text-coral-500">All Budgets →</button>
+                        </div>
+                        <div id="home-budget-snapshot" class="space-y-4"></div>
+                    </div>
+
+                    <div class="soft-card p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 id="recent-feed-heading" class="font-display font-extrabold text-sm text-main">Recent Expenses</h3>
+                        </div>
+                        <div id="recent-transactions-list" class="divide-y divide-[var(--border-subtle)]"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: BUDGETS -->
+                <div id="nav-section-budgets" class="hidden space-y-4 fade-in">
+                    <div class="flex items-center justify-between pt-1">
+                        <div>
+                            <h1 id="budgets-page-title" class="font-display font-extrabold text-2xl text-main">Shared Budgets</h1>
+                            <p class="text-xs text-muted">Tap any category to view receipts or change limit</p>
+                        </div>
+                        <button onclick="openTransactionModal()" class="p-2.5 rounded-full bg-coral-500 text-white shadow-xs active:scale-90">
+                            <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+                        </button>
+                    </div>
+
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="category-search-input" oninput="renderCategoriesGrid()" placeholder="Search groceries, gas, bills..." class="w-full pl-10 pr-4 py-3 rounded-2xl soft-card text-xs font-medium text-main outline-none focus:border-coral-500">
+                    </div>
+
+                    <div id="categories-grid" class="grid grid-cols-2 gap-3"></div>
+
+                    <button onclick="openCategoryModal()" class="w-full py-3.5 rounded-full bg-coral-500 hover:bg-coral-600 text-white font-display font-bold text-sm shadow-md active:scale-[0.98] transition-all">
+                        + Create Custom Category
+                    </button>
+                </div>
+
+                <!-- TAB 3: BILLS, SAVINGS GOALS & STATS -->
+                <div id="nav-section-plan" class="hidden space-y-5 fade-in">
+                    <div class="flex items-center justify-between pt-1">
+                        <div>
+                            <h1 id="plan-page-title" class="font-display font-extrabold text-2xl text-main">Bills & Goals</h1>
+                            <p class="text-xs text-muted">Monthly bills checklist & savings targets</p>
+                        </div>
+                    </div>
+
+                    <div class="soft-card p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h3 class="font-display font-extrabold text-base text-main">Monthly Bills Checklist</h3>
+                                <p class="text-[11px] text-muted">Tap a bill to mark paid for <span id="bills-month-text">this month</span></p>
+                            </div>
+                            <button onclick="openAddBillModal()" class="px-3 py-1.5 rounded-full peach-banner text-coral-600 dark:text-coral-400 font-display font-bold text-xs">
+                                + Add Bill
+                            </button>
+                        </div>
+                        <div id="bills-checklist-container" class="divide-y divide-[var(--border-subtle)]"></div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <h3 class="font-display font-extrabold text-base text-main">Savings Goals 🎯</h3>
+                            <button onclick="openSavingsGoalModal()" class="px-3 py-1.5 rounded-full bg-coral-500 text-white font-display font-bold text-xs">
+                                + New Goal
+                            </button>
+                        </div>
+                        <div id="savings-goals-list" class="space-y-3"></div>
+                    </div>
+
+                    <div class="soft-card p-4">
+                        <h3 class="font-display font-extrabold text-sm text-main mb-1">Spending by Category</h3>
+                        <p class="text-[11px] text-muted mb-3">Visual breakdown for this month</p>
+                        <div class="h-44 w-full">
+                            <canvas id="category-bar-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: SETTINGS, 2-PHONE SYNC & OPTIONAL PIN LOCKS -->
+                <div id="nav-section-settings" class="hidden space-y-4 fade-in">
+                    <div class="flex items-center justify-between pt-1">
+                        <h1 class="font-display font-extrabold text-2xl text-main">Settings</h1>
+                        <button onclick="openProfileGate()" class="px-3 py-1.5 rounded-full peach-banner text-coral-600 dark:text-coral-400 font-display font-bold text-xs flex items-center gap-1.5">
+                            <i data-lucide="lock" class="w-3.5 h-3.5"></i> Lock Screen
+                        </button>
+                    </div>
+
+                    <div class="peach-banner p-4 space-y-2.5">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <h3 class="font-display font-extrabold text-base text-main">2-Phone Sync 📲</h3>
+                                    <span id="sync-mode-badge" class="px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-black/30 text-[10px] font-extrabold text-amber-600 dark:text-amber-400">Device Mode (Not Synced)</span>
+                                </div>
+                                <p id="sync-status-desc" class="text-xs text-muted mt-1">
+                                    Connect a free Firebase key (€0) so Othmane & Rada's iPhones sync in real time.
+                                </p>
+                            </div>
+                            <span class="text-2xl">🐷💞</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <button type="button" onclick="openCloudSetupModal()" class="px-3.5 py-2 rounded-full bg-coral-500 text-white text-xs font-display font-bold shadow-xs active:scale-95">
+                                Setup 2-Phone Live Sync
+                            </button>
+                            <button type="button" id="share-magic-link-btn" onclick="shareMagicSyncLink()" class="hidden px-3.5 py-2 rounded-full bg-[#18181B] text-white text-xs font-display font-bold shadow-xs active:scale-95">
+                                Send Magic Link to Rada 💌
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="settings-form" class="soft-card divide-y divide-[var(--border-subtle)] overflow-hidden">
+                        <div class="p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="sun-moon" class="w-4 h-4 text-coral-500"></i>
+                                <div>
+                                    <p class="text-xs font-bold text-main">Appearance</p>
+                                    <p class="text-[11px] text-muted">Normal Mode or Night Mode</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="toggleTheme()" id="settings-theme-btn" class="px-3.5 py-1.5 rounded-full bg-coral-500 text-white text-xs font-bold">
+                                Normal Mode
+                            </button>
+                        </div>
+
+                        <div class="p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="coins" class="w-4 h-4 text-coral-500"></i>
+                                <span class="text-xs font-bold text-main">Currency</span>
+                            </div>
+                            <select id="settings-currency" class="px-3 py-1.5 rounded-xl bg-[var(--bg-canvas)] border border-subtle text-xs font-bold text-main outline-none">
+                                <option value="€">€ (EUR)</option>
+                                <option value="$">$ (USD)</option>
+                                <option value="£">£ (GBP)</option>
+                                <option value="MAD ">MAD</option>
+                                <option value="лв.">лв. (BGN)</option>
+                            </select>
+                        </div>
+
+                        <div class="p-4 bg-coral-500/5">
+                            <p class="text-xs font-display font-extrabold text-main">Optional 4-Digit Profile PINs</p>
+                            <p class="text-[11px] text-muted mt-0.5">Leave blank if you don't want a PIN lock on a profile.</p>
+                        </div>
+
+                        <div class="p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-base">💞</span>
+                                <span class="text-xs font-bold text-main">Shared Home PIN</span>
+                            </div>
+                            <input type="password" id="settings-pin-shared" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="Off" class="w-20 px-2.5 py-1.5 rounded-xl bg-[var(--bg-canvas)] border border-subtle text-center font-mono font-bold text-xs text-main outline-none">
+                        </div>
+
+                        <div class="p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-base">😎</span>
+                                <span class="text-xs font-bold text-main">Othmane PIN</span>
+                            </div>
+                            <input type="password" id="settings-pin-othmane" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="Off" class="w-20 px-2.5 py-1.5 rounded-xl bg-[var(--bg-canvas)] border border-subtle text-center font-mono font-bold text-xs text-main outline-none">
+                        </div>
+
+                        <div class="p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-base">🎀</span>
+                                <span class="text-xs font-bold text-main">Rada PIN</span>
+                            </div>
+                            <input type="password" id="settings-pin-rada" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="Off" class="w-20 px-2.5 py-1.5 rounded-xl bg-[var(--bg-canvas)] border border-subtle text-center font-mono font-bold text-xs text-main outline-none">
+                        </div>
+
+                        <div class="p-4">
+                            <button type="submit" class="w-full py-3 rounded-full bg-coral-500 hover:bg-coral-600 text-white font-display font-bold text-xs shadow-sm">
+                                Save Settings & PINs
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </main>
+
+            <!-- EXPANDABLE DARK PILL DOCK -->
+            <div class="px-5 pt-2 safe-bottom shrink-0 z-20 flex items-center justify-center gap-2 bg-gradient-to-t from-[var(--bg-canvas)] via-[var(--bg-canvas)] to-transparent">
+                <button onclick="openTransactionModal()" class="w-12 h-12 rounded-full bg-coral-500 text-white shadow-lg flex items-center justify-center active:scale-90 transition-transform shrink-0" aria-label="Log Expense">
+                    <i data-lucide="plus" class="w-5 h-5 stroke-[2.75]"></i>
+                </button>
+
+                <nav class="bg-[#1C1C21] dark:bg-[#222229] p-1.5 rounded-full shadow-xl flex items-center gap-1">
+                    <button id="dock-home" onclick="switchBottomNav('home')" class="dock-btn flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#18181B] font-display font-bold text-xs transition-all">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        <span class="dock-label">Home</span>
+                    </button>
+
+                    <button id="dock-budgets" onclick="switchBottomNav('budgets')" class="dock-btn flex items-center gap-1.5 p-2.5 rounded-full text-zinc-400 hover:text-white font-display font-bold text-xs transition-all">
+                        <i data-lucide="pie-chart" class="w-4 h-4"></i>
+                        <span class="dock-label hidden">Budgets</span>
+                    </button>
+
+                    <button id="dock-plan" onclick="switchBottomNav('plan')" class="dock-btn flex items-center gap-1.5 p-2.5 rounded-full text-zinc-400 hover:text-white font-display font-bold text-xs transition-all">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span class="dock-label hidden">Bills & Goals</span>
+                    </button>
+
+                    <button id="dock-settings" onclick="switchBottomNav('settings')" class="dock-btn flex items-center gap-1.5 p-2.5 rounded-full text-zinc-400 hover:text-white font-display font-bold text-xs transition-all">
+                        <i data-lucide="settings" class="w-4 h-4"></i>
+                        <span class="dock-label hidden">Settings</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- BOTTOM SHEETS & MODALS                                            -->
+        <!-- ================================================================= -->
+
+        <!-- 1. LOG / EDIT EXPENSE SHEET -->
+        <div id="transaction-modal" class="hidden absolute inset-0 z-50 bg-black/65 flex flex-col justify-end">
+            <div class="bg-[var(--bg-canvas)] rounded-t-[32px] p-5 safe-bottom shadow-2xl sheet-enter max-h-[92%] overflow-y-auto border-t border-subtle">
+                <div class="w-10 h-1 bg-zinc-300 dark:bg-zinc-700 rounded-full mx-auto mb-4"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 id="tx-modal-title" class="font-display font-extrabold text-lg text-main">Add Expense 🧾</h3>
+                    <button onclick="closeModal('transaction-modal')" class="p-2 rounded-full soft-card text-muted">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <form id="transaction-form" class="space-y-4">
+                    <input type="hidden" id="tx-id">
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1.5">Which Profile?</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="tx-scope" value="shared" class="peer sr-only" checked onchange="syncModalCategoryList()">
+                                <div class="py-2.5 text-center rounded-full soft-card text-muted peer-checked:bg-coral-500 peer-checked:text-white peer-checked:font-bold text-xs transition-all">
+                                    Shared 💞
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="tx-scope" value="othmane" class="peer sr-only" onchange="syncModalCategoryList()">
+                                <div class="py-2.5 text-center rounded-full soft-card text-muted peer-checked:bg-[#18181B] peer-checked:text-white peer-checked:font-bold text-xs transition-all">
+                                    Othmane 😎
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="tx-scope" value="rada" class="peer sr-only" onchange="syncModalCategoryList()">
+                                <div class="py-2.5 text-center rounded-full soft-card text-muted peer-checked:bg-coral-500 peer-checked:text-white peer-checked:font-bold text-xs transition-all">
+                                    Rada 🎀
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Amount (<span class="currency-symbol">€</span>)</label>
+                        <input type="number" id="tx-amount" step="0.01" min="0.01" required inputmode="decimal" placeholder="0.00" class="w-full px-4 py-3 rounded-2xl soft-card outline-none font-display font-extrabold text-2xl text-main focus:border-coral-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">What was it for?</label>
+                        <input type="text" id="tx-title" required placeholder="e.g., Supermarket, Gas station, Electric bill" class="w-full px-4 py-3 rounded-2xl soft-card outline-none text-sm font-medium text-main focus:border-coral-500">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Category</label>
+                            <select id="tx-category" required class="w-full px-3 py-3 rounded-2xl soft-card text-xs font-bold text-main outline-none"></select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Date</label>
+                            <input type="date" id="tx-date" required class="w-full px-3 py-3 rounded-2xl soft-card text-xs font-bold text-main outline-none">
+                        </div>
+                    </div>
+
+                    <label class="flex items-center justify-between p-3 rounded-2xl soft-card cursor-pointer">
+                        <div>
+                            <span class="block text-xs font-bold text-main">Repeat Monthly</span>
+                            <span class="block text-[10px] text-muted">Also add to Monthly Bills checklist</span>
+                        </div>
+                        <input type="checkbox" id="tx-recurring" class="w-4 h-4 rounded accent-coral-500">
+                    </label>
+
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-coral-500 hover:bg-coral-600 text-white font-display font-bold text-sm shadow-lg active:scale-[0.99] transition-transform">
+                        Save & Sync Expense
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 2. SALARIES & SHARED CONTRIBUTION SHEET -->
+        <div id="salary-modal" class="hidden absolute inset-0 z-50 bg-black/65 flex flex-col justify-end">
+            <div class="bg-[var(--bg-canvas)] rounded-t-[32px] p-5 safe-bottom shadow-2xl sheet-enter max-h-[92%] overflow-y-auto border-t border-subtle">
+                <div class="w-10 h-1 bg-zinc-300 dark:bg-zinc-700 rounded-full mx-auto mb-4"></div>
+                <div class="flex items-center justify-between mb-1">
+                    <h3 class="font-display font-extrabold text-lg text-main">Salaries & Shared Pool 💸</h3>
+                    <button onclick="closeModal('salary-modal')" class="p-2 rounded-full soft-card text-muted">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <p class="text-xs text-muted mb-4">Set monthly salaries for <strong id="salary-modal-month" class="text-main">Dec 2026</strong></p>
+
+                <form id="salary-form" class="space-y-3.5">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-2xl soft-card">
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-main mb-1">😎 Othmane Salary</label>
+                            <input type="number" id="salary-input-othmane" step="0.01" min="0" inputmode="decimal" required class="w-full px-3 py-2 rounded-xl bg-[var(--bg-canvas)] border border-subtle font-display font-extrabold text-base text-main outline-none">
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl peach-banner">
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-coral-600 dark:text-coral-400 mb-1">🎀 Rada Salary</label>
+                            <input type="number" id="salary-input-rada" step="0.01" min="0" inputmode="decimal" required class="w-full px-3 py-2 rounded-xl bg-[var(--bg-canvas)] border border-subtle font-display font-extrabold text-base text-main outline-none">
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl soft-card space-y-2.5">
+                        <label class="flex items-center justify-between cursor-pointer">
+                            <div>
+                                <span class="block text-xs font-bold text-main">Pool 100% of Salaries into Shared</span>
+                                <span class="block text-[10px] text-muted">Turn off to set fixed monthly shared contributions</span>
+                            </div>
+                            <input type="checkbox" id="salary-pool-all" checked onchange="toggleContributionFields()" class="w-4 h-4 rounded accent-coral-500">
+                        </label>
+
+                        <div id="custom-contribution-fields" class="hidden grid grid-cols-2 gap-2.5 pt-2 border-t border-subtle">
+                            <div>
+                                <label class="block text-[10px] font-bold text-muted mb-1">Othmane → Shared</label>
+                                <input type="number" id="contrib-input-othmane" step="0.01" min="0" inputmode="decimal" placeholder="1000" class="w-full px-2.5 py-1.5 rounded-xl bg-[var(--bg-canvas)] border border-subtle font-display font-bold text-sm text-main outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-muted mb-1">Rada → Shared</label>
+                                <input type="number" id="contrib-input-rada" step="0.01" min="0" inputmode="decimal" placeholder="1000" class="w-full px-2.5 py-1.5 rounded-xl bg-[var(--bg-canvas)] border border-subtle font-display font-bold text-sm text-main outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <label class="flex items-center gap-2.5 cursor-pointer py-1">
+                        <input type="checkbox" id="salary-apply-default" checked class="w-4 h-4 rounded accent-coral-500">
+                        <span class="text-xs text-muted font-medium">Use as default for future months</span>
+                    </label>
+
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-coral-500 text-white font-display font-bold text-sm shadow-md">
+                        Save Salaries
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 3. CATEGORY INSPECT & EDIT SHEET -->
+        <div id="category-inspect-modal" class="hidden absolute inset-0 z-50 bg-black/65 flex flex-col justify-end">
+            <div class="bg-[var(--bg-canvas)] rounded-t-[32px] p-5 safe-bottom shadow-2xl sheet-enter max-h-[85%] flex flex-col border-t border-subtle">
+                <div class="w-10 h-1 bg-zinc-300 dark:bg-zinc-700 rounded-full mx-auto mb-3"></div>
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl peach-banner flex items-center justify-center text-xl">
+                            <span id="inspect-cat-emoji">🛒</span>
+                        </div>
+                        <div>
+                            <h3 id="inspect-cat-name" class="font-display font-extrabold text-lg text-main">Groceries</h3>
+                            <p id="inspect-cat-sub" class="text-xs text-muted">€0 spent of €600</p>
+                        </div>
+                    </div>
+                    <button onclick="closeModal('category-inspect-modal')" class="p-2 rounded-full soft-card text-muted">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="p-3 rounded-2xl soft-card flex items-center justify-between gap-3 mb-3">
+                    <span class="text-xs font-bold text-muted">Monthly Limit (<span class="currency-symbol">€</span>)</span>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="inspect-limit-input" min="0" step="10" class="w-24 px-2.5 py-1.5 rounded-xl bg-[var(--bg-canvas)] border border-subtle text-right font-display font-bold text-sm text-main outline-none">
+                        <button onclick="saveInspectedLimit()" class="px-3.5 py-1.5 rounded-full bg-coral-500 text-white text-xs font-bold">Save</button>
+                    </div>
+                </div>
+
+                <div id="inspect-tx-list" class="overflow-y-auto flex-1 divide-y divide-[var(--border-subtle)] mb-3"></div>
+
+                <button onclick="quickAddForInspectedCategory()" class="w-full py-3.5 rounded-full bg-coral-500 text-white font-display font-bold text-xs shadow-md">
+                    + Add Expense in This Category
+                </button>
+            </div>
+        </div>
+
+        <!-- 4. CREATE / MANAGE CATEGORIES SHEET -->
+        <div id="category-modal" class="hidden absolute inset-0 z-50 bg-black/65 flex flex-col justify-end">
+            <div class="bg-[var(--bg-canvas)] rounded-t-[32px] p-5 safe-bottom shadow-2xl sheet-enter max-h-[88%] flex flex-col border-t border-subtle">
+                <div class="w-10 h-1 bg-zinc-300 dark:bg-zinc-700 rounded-full mx-auto mb-3"></div>
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 id="cat-modal-heading" class="font-display font-extrabold text-lg text-main">Manage Categories</h3>
+                        <p class="text-[11px] text-muted">Edit limits or create a new category</p>
+                    </div>
+                    <button onclick="closeModal('category-modal')" class="p-2 rounded-full soft-card text-muted">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div id="modal-categories-editor" class="space-y-2 overflow-y-auto flex-1 pr-1 mb-3"></div>
+
+                <form id="add-category-form" class="pt-3 border-t border-subtle space-y-2.5">
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-coral-500">Create New Category</p>
+                    <div class="grid grid-cols-12 gap-2">
+                        <select id="new-cat-emoji" class="col-span-3 px-1.5 py-2.5 rounded-2xl soft-card text-sm text-center outline-none">
+                            <option value="🛒">🛒</option>
+                            <option value="🏠">🏠</option>
+                            <option value="⛽">⛽</option>
+                            <option value="🐷">🐷</option>
+                            <option value="🍕">🍕</option>
+                            <option value="⚡">⚡</option>
+                            <option value="🛍️">🛍️</option>
+                            <option value="✈️">✈️</option>
+                            <option value="☕">☕</option>
+                            <option value="💄">💄</option>
+                            <option value="🐾">🐾</option>
+                        </select>
+                        <input type="text" id="new-cat-name" required placeholder="Category Name" class="col-span-5 px-3 py-2.5 rounded-2xl soft-card text-xs text-main outline-none">
+                        <input type="number" id="new-cat-limit" required min="0" step="10" placeholder="Limit" class="col-span-4 px-3 py-2.5 rounded-2xl soft-card text-xs text-main outline-none">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-full bg-coral-500 text-white font-display font-bold text-xs">+ Add Category</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 5. ADD MONTHLY BILL SHEET -->
+        <div id="bill-modal" class="hidden absolute inset-0 z-50 bg-black/65 flex flex-col justify-end">
+            <div class="bg-[var(--bg-canvas)] rounded-t-[32px] p-5 safe-bottom shadow-2xl sheet-enter border-t border-subtle">
+                <div class="w-10 h-1 bg-zinc-300 dark:bg-zinc-700 rounded-full mx-auto mb-4"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-display font-extrabold text-lg text-main">Add Monthly Bill 📅</h3>
+                    <button onclick="closeModal('bill-modal')" class="p-2 rounded-full soft-card text-muted">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <form id="bill-form" class="space-y-3.5">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Bill Name</label>
+                        <input type="text" id="bill-name" required placeholder="e.g., Rent, Electricity, Internet, Phone" class="w-full px-3.5 py-2.5 rounded-2xl soft-card text-sm text-main outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Amount (<span class="currency-symbol">€</span>)</label>
+                            <input type="number" id="bill-amount" required min="0" step="0.01" inputmode="decimal" placeholder="120" class="w-full px-3.5 py-2.5 rounded-2xl soft-card text-sm font-bold text-main outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Due Day</label>
+                            <input type="number" id="bill-due-day" min="1" max="31" value="1" class="w-full px-3.5 py-2.5 rounded-2xl soft-card text-sm font-bold text-main outline-none">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-coral-500 text-white font-display font-bold text-sm">
+                        Save Recurring Bill
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 6. SAVINGS GOAL SHEET -->
+        <div id="savings-goal-modal" class="hidden absolute inset-0 z-50 bg-black/65 flex flex-col justify-end">
+            <div class="bg-[var(--bg-canvas)] rounded-t-[32px] p-5 safe-bottom shadow-2xl sheet-enter border-t border-subtle">
+                <div class="w-10 h-1 bg-zinc-300 dark:bg-zinc-700 rounded-full mx-auto mb-4"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 id="goal-modal-title" class="font-display font-extrabold text-lg text-main">New Savings Goal 🎯</h3>
+                    <button onclick="closeModal('savings-goal-modal')" class="p-2 rounded-full soft-card text-muted">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <form id="savings-goal-form" class="space-y-3.5">
+                    <input type="hidden" id="goal-id">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Profile</label>
+                        <select id="goal-owner" class="w-full px-3.5 py-2.5 rounded-2xl soft-card text-xs font-bold text-main outline-none">
+                            <option value="shared">Shared Home 💞</option>
+                            <option value="othmane">Othmane Personal 😎</option>
+                            <option value="rada">Rada Personal 🎀</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Goal Title</label>
+                        <input type="text" id="goal-name" required placeholder="e.g., Summer Vacation, Emergency Fund" class="w-full px-3.5 py-2.5 rounded-2xl soft-card text-sm text-main outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Target (<span class="currency-symbol">€</span>)</label>
+                            <input type="number" id="goal-target" required min="1" step="0.01" inputmode="decimal" placeholder="5000" class="w-full px-3.5 py-2.5 rounded-2xl soft-card text-sm font-bold text-main outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Saved So Far (<span class="currency-symbol">€</span>)</label>
+                            <input type="number" id="goal-current" required min="0" step="0.01" inputmode="decimal" value="0" class="w-full px-3.5 py-2.5 rounded-2xl soft-card text-sm font-bold text-main outline-none">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-coral-500 text-white font-display font-bold text-sm">
+                        Save Goal
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 7. 2-PHONE LIVE CLOUD SYNC SETUP MODAL -->
+        <div id="cloud-setup-modal" class="hidden absolute inset-0 z-50 bg-black/75 flex flex-col justify-end">
+            <div class="bg-[var(--bg-canvas)] rounded-t-[32px] p-5 safe-bottom shadow-2xl sheet-enter max-h-[92%] overflow-y-auto border-t border-subtle">
+                <div class="w-10 h-1 bg-zinc-300 dark:bg-zinc-700 rounded-full mx-auto mb-3"></div>
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-display font-extrabold text-lg text-main">Auto-Save & Sync Both Phones 📲</h3>
+                    <button onclick="closeModal('cloud-setup-modal')" class="p-2 rounded-full soft-card text-muted">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <p class="text-xs text-muted mb-3">
+                    Paste your free <strong>Firebase config</strong> (€0 Spark plan) once. Every expense, salary, bill, and goal automatically saves & syncs across both iPhones—and you can also export/import a backup file anytime.
+                </p>
+
+                <form id="cloud-setup-form" class="space-y-3">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Couple Vault Name</label>
+                        <input type="text" id="cloud-room-input" required placeholder="OTHMANE-RADA-VAULT" class="w-full px-3.5 py-2.5 rounded-2xl soft-card font-mono font-bold uppercase text-xs text-main outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Paste firebaseConfig Snippet</label>
+                        <textarea id="firebase-snippet-input" rows="5" placeholder='const firebaseConfig = {
+  apiKey: "AIzaSy...",
+  authDomain: "...",
+  projectId: "...",
+  ...
+};' class="w-full p-3 rounded-2xl soft-card font-mono text-[11px] text-main outline-none focus:border-coral-500"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-coral-500 text-white font-display font-bold text-xs shadow-md">
+                        Connect Auto-Sync 🟢
+                    </button>
+
+                    <div class="pt-2 border-t border-subtle flex gap-2">
+                        <button type="button" onclick="exportBackupJson()" class="flex-1 py-2.5 rounded-full soft-card text-main font-bold text-xs">
+                            Export Backup
+                        </button>
+                        <label class="flex-1 py-2.5 rounded-full soft-card text-main font-bold text-xs text-center cursor-pointer">
+                            Import Backup
+                            <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <div id="cloud-connected-actions" class="hidden pt-2 border-t border-subtle space-y-2">
+                        <button type="button" onclick="shareMagicSyncLink()" class="w-full py-3 rounded-full bg-[#18181B] text-white font-display font-bold text-xs">
+                            Send Magic Sync Link to Rada 💌
+                        </button>
+                        <button type="button" onclick="disconnectCloudSync()" class="w-full py-2.5 rounded-full soft-card text-rose-500 font-bold text-xs">
+                            Disconnect Cloud (Switch to Device Mode)
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 8. CUSTOM CONFIRM MODAL -->
+        <div id="confirm-modal" class="hidden absolute inset-0 z-50 bg-black/75 flex items-center justify-center p-5">
+            <div class="bg-[var(--bg-canvas)] border border-subtle rounded-[28px] w-full max-w-xs p-5 shadow-2xl text-center fade-in">
+                <h3 id="confirm-title" class="font-display font-extrabold text-base text-main">Are you sure?</h3>
+                <p id="confirm-message" class="text-xs text-muted mt-1 mb-5">This action cannot be undone.</p>
+                <div class="flex gap-2">
+                    <button id="confirm-cancel-btn" class="flex-1 py-2.5 rounded-full soft-card text-muted font-bold text-xs">Cancel</button>
+                    <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-full bg-coral-500 text-white font-bold text-xs">Confirm</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BROKE-TOGETHER APPLICATION LOGIC (Instant Offline Boot + 1-Tap Magic Link Cloud Sync) -->
+    <script>
+        const MANUAL_FIREBASE_CONFIG = null;
+
+        function safeGetStorage(key, fallback) {
+            try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
+        }
+        function safeSetStorage(key, val) {
+            try { localStorage.setItem(key, val); } catch (e) {}
+        }
+        function safeRemoveStorage(key) {
+            try { localStorage.removeItem(key); } catch (e) {}
+        }
+
+        // Check if opened via Magic Sync Link (#sync=...)
+        (function checkMagicSyncHash() {
+            try {
+                const hash = window.location.hash || '';
+                if (hash.startsWith('#sync=')) {
+                    const encoded = decodeURIComponent(hash.slice(6));
+                    const payload = JSON.parse(atob(encoded));
+                    if (payload && payload.cfg && payload.cfg.apiKey) {
+                        safeSetStorage('bt_firebase_cfg', JSON.stringify(payload.cfg));
+                        if (payload.room) safeSetStorage('bt_active_room', payload.room);
+                        history.replaceState(null, '', window.location.pathname + window.location.search);
+                    }
+                }
+            } catch (e) {}
+        })();
+
+        function getActiveFirebaseConfig() {
+            if (MANUAL_FIREBASE_CONFIG && MANUAL_FIREBASE_CONFIG.apiKey) return MANUAL_FIREBASE_CONFIG;
+            try {
+                if (typeof __firebase_config !== 'undefined') {
+                    const inj = JSON.parse(__firebase_config);
+                    if (inj && inj.apiKey) return inj;
+                }
+            } catch (e) {}
+            try {
+                const saved = safeGetStorage('bt_firebase_cfg', null);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && parsed.apiKey) return parsed;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'broketogether-app';
+        let activeFirebaseConfig = getActiveFirebaseConfig();
+        let isCloudMode = Boolean(activeFirebaseConfig);
+
+        let auth = null;
+        let db = null;
+        let fbMod = null;
+
+        function safeIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (e) {}
+        }
+
+        // Application State
+        let currentUser = null;
+        let activeRoomId = safeGetStorage('bt_active_room', 'OTHMANE-RADA-VAULT');
+        let activeProfile = 'shared';
+        let activeBottomTab = 'home';
+
+        let householdData = null;
+        let allTransactions = [];
+        let allSavingsGoals = [];
+        let selectedMonth = new Date().getMonth();
+        let selectedYear = new Date().getFullYear();
+        let inspectedCategoryId = null;
+        let categoryChartInstance = null;
+        let pendingPinProfile = null;
+        let currentPinBuffer = '';
+        let unsubRoom = null;
+        let unsubTx = null;
+        let unsubGoals = null;
+
+        const DEFAULT_CATEGORIES = {
+            shared: [
+                { id: 'cat_groceries', name: 'Groceries', limit: 600, emoji: '🛒' },
+                { id: 'cat_bills', name: 'Bills & Rent', limit: 1200, emoji: '🏠' },
+                { id: 'cat_gas', name: 'Gas & Fuel', limit: 250, emoji: '⛽' },
+                { id: 'cat_dates', name: 'Dates & Food', limit: 350, emoji: '🍕' },
+                { id: 'cat_savings', name: 'Shared Savings', limit: 500, emoji: '🐷' }
+            ],
+            othmane: [
+                { id: 'cat_oth_food', name: 'Coffee & Lunch', limit: 200, emoji: '☕' },
+                { id: 'cat_oth_shop', name: 'Shopping & Tech', limit: 300, emoji: '🛍️' },
+                { id: 'cat_oth_save', name: 'Personal Savings', limit: 400, emoji: '🐷' }
+            ],
+            rada: [
+                { id: 'cat_rada_food', name: 'Coffee & Treats', limit: 200, emoji: '☕' },
+                { id: 'cat_rada_shop', name: 'Shopping & Care', limit: 300, emoji: '💄' },
+                { id: 'cat_rada_save', name: 'Personal Savings', limit: 400, emoji: '🐷' }
+            ]
+        };
+
+        function createDefaultHousehold() {
+            return {
+                currency: '€',
+                poolAllSalaries: true,
+                defaultSalaries: { othmane: 2200, rada: 2000, sharedOthmane: 1100, sharedRada: 1000 },
+                monthlySalaries: {},
+                pins: { shared: '', othmane: '', rada: '' },
+                profileCategories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
+                recurringBills: {
+                    shared: [
+                        { id: 'bill_rent', name: 'Rent / Mortgage', amount: 850, dueDay: 1, paidMonths: {} },
+                        { id: 'bill_elec', name: 'Electricity & Water', amount: 110, dueDay: 15, paidMonths: {} },
+                        { id: 'bill_wifi', name: 'Internet & Wi-Fi', amount: 35, dueDay: 20, paidMonths: {} }
+                    ],
+                    othmane: [],
+                    rada: []
+                }
+            };
+        }
+
+        function getSelectedMonthKey() {
+            return `${selectedYear}-${String(selectedMonth + 1).padStart(2, '0')}`;
+        }
+
+        function formatMoney(val) {
+            const sym = (householdData && householdData.currency) ? householdData.currency : '€';
+            const num = Number(val) || 0;
+            const formatted = Math.abs(num) % 1 === 0 ? Math.abs(num).toLocaleString() : Math.abs(num).toFixed(2);
+            return `${num < 0 ? '-' : ''}${sym}${formatted}`;
+        }
+
+        function getDaysLeftInMonth() {
+            const now = new Date();
+            const lastDay = new Date(selectedYear, selectedMonth + 1, 0).getDate();
+            if (now.getFullYear() === selectedYear && now.getMonth() === selectedMonth) {
+                return Math.max(0, lastDay - now.getDate());
+            }
+            return lastDay;
+        }
+
+        function getProfileCategories(profileKey) {
+            const map = householdData?.profileCategories || DEFAULT_CATEGORIES;
+            return map[profileKey] && map[profileKey].length ? map[profileKey] : DEFAULT_CATEGORIES[profileKey];
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const el = document.createElement('div');
+            el.className = 'px-4 py-2.5 rounded-full bg-[#18181B] text-white text-xs font-display font-bold shadow-lg text-center mx-auto fade-in';
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => { el.remove(); }, 2600);
+        }
+
+        function customConfirm(title, message) {
+            return new Promise((resolve) => {
+                const modal = document.getElementById('confirm-modal');
+                document.getElementById('confirm-title').textContent = title;
+                document.getElementById('confirm-message').textContent = message;
+                modal.classList.remove('hidden');
+
+                const okBtn = document.getElementById('confirm-ok-btn');
+                const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+                const cleanup = (result) => {
+                    modal.classList.add('hidden');
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                    resolve(result);
+                };
+                okBtn.onclick = () => cleanup(true);
+                cancelBtn.onclick = () => cleanup(false);
+            });
+        }
+
+        // Theme Management (Normal Mode vs Night Mode)
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            const label = isDark ? 'Night' : 'Normal';
+            const gateLbl = document.getElementById('gate-theme-label');
+            const topLbl = document.getElementById('theme-toggle-label');
+            const setBtn = document.getElementById('settings-theme-btn');
+            if (gateLbl) gateLbl.textContent = label;
+            if (topLbl) topLbl.textContent = label;
+            if (setBtn) setBtn.textContent = isDark ? 'Night Mode' : 'Normal Mode';
+        }
+
+        window.toggleTheme = () => {
+            const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+            safeSetStorage('bt_theme', next);
+            applyTheme(next);
+            if (activeBottomTab === 'plan') renderCategoryChart();
+        };
+
+        // Local Storage Persistence
+        function loadLocalState() {
+            try {
+                const rawRoom = safeGetStorage('bt_local_room_' + activeRoomId, null);
+                householdData = rawRoom ? { ...createDefaultHousehold(), ...JSON.parse(rawRoom) } : createDefaultHousehold();
+                const rawTx = safeGetStorage('bt_local_tx_' + activeRoomId, null);
+                allTransactions = rawTx ? JSON.parse(rawTx) : [];
+                const rawGoals = safeGetStorage('bt_local_goals_' + activeRoomId, null);
+                allSavingsGoals = rawGoals ? JSON.parse(rawGoals) : [];
+            } catch (e) {
+                householdData = createDefaultHousehold();
+                allTransactions = [];
+                allSavingsGoals = [];
+            }
+        }
+
+        function saveLocalState() {
+            safeSetStorage('bt_local_room_' + activeRoomId, JSON.stringify(householdData));
+            safeSetStorage('bt_local_tx_' + activeRoomId, JSON.stringify(allTransactions));
+            safeSetStorage('bt_local_goals_' + activeRoomId, JSON.stringify(allSavingsGoals));
+        }
+
+        // Unified CRUD Operations (Cloud or Device Mode)
+        async function updateRoomDoc(patch) {
+            householdData = { ...householdData, ...patch };
+            saveLocalState();
+            updateLockBadges();
+            renderApp();
+
+            if (isCloudMode && db && fbMod) {
+                try {
+                    const roomRef = fbMod.doc(db, 'artifacts', appId, 'public', 'data', 'couples', activeRoomId);
+                    await fbMod.setDoc(roomRef, householdData, { merge: true });
+                } catch (e) {
+                    console.error('Cloud room sync error:', e);
+                }
+            }
+        }
+
+        async function pushAllLocalToCloud() {
+            if (!isCloudMode || !db || !fbMod) return;
+            try {
+                const roomRef = fbMod.doc(db, 'artifacts', appId, 'public', 'data', 'couples', activeRoomId);
+                await fbMod.setDoc(roomRef, householdData, { merge: true });
+                for (const tx of allTransactions) {
+                    const txRef = fbMod.doc(db, 'artifacts', appId, 'public', 'data', 'couples', activeRoomId, 'transactions', tx.id);
+                    await fbMod.setDoc(txRef, tx, { merge: true });
+                }
+                for (const g of allSavingsGoals) {
+                    const gRef = fbMod.doc(db, 'artifacts', appId, 'public', 'data', 'couples', activeRoomId, 'goals', g.id);
+                    await fbMod.setDoc(gRef, g, { merge: true });
+                }
+            } catch (e) {
+                console.error('Auto-sync upload error:', e);
+            }
+        }
+
+        async function saveTxItem(txId, data) {
+            const id = txId || ('tx_' + Date.now());
+            const existing = allTransactions.find(t => t.id === id) || {};
+            const item = { ...existing, ...data, id, updatedAt: Date.now() };
+            const idx = allTransactions.findIndex(t => t.id === id);
+            if (idx >= 0) allTransactions[idx] = item;
+            else allTransactions.unshift(item);
+
+            allTransactions.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.updatedAt || 0) - (a.updatedAt || 0));
+            saveLocalState();
+            renderApp();
+
+            if (isCloudMode && db && fbMod) {
+                try {
+                    const txRef = fbMod.doc(db, 'artifacts', appId, 'public', 'data', 'couples', activeRoomId, 'transactions', id);
+                    await fbMod.setDoc(txRef, item, { merge: true });
+                } catch (e) {
+                    console.error('Cloud tx save error:', e);
+                }
+            }
+        }
+
+        window.deleteTransaction = async (txId) => {
+            const ok = await customConfirm('Delete Expense?', 'Remove this expense from your records?');
+            if (!ok) return;
+            await removeTxItem(txId);
+            showToast('Expense removed.');
+        };
+
+        async function removeTxItem(txId) {
+            allTransactions = allTransactions.filter(t => t.id !== txId);
+            saveLocalState();
+            renderApp();
+
+            if (isCloudMode && db && fbMod) {
+                try {
+                    const txRef = fbMod.doc(db, 'artifacts', appId, 'public', 'data', 'couples', activeRoomId, 'transactions', txId);
+                    await fbMod.deleteDoc(txRef);
+                } catch (e) {
+                    console.error('Cloud tx delete error:', e);
+                }
+            }
+        }
+
+        async function saveGoalItem(goalId, data) {
+            const id = goalId || ('goal_' + Date.now());
+            const existing = allSavingsGoals.find(g => g.id === id) || {};
+            const item = { ...existing, ...data, id };
+            const idx = allSavingsGoals.findIndex(g => g.id === id);
+            if (idx >= 0) allSavingsGoals[idx] = item;
+            else allSavingsGoals.push(item);
+
+            saveLocalState();
+            renderApp();
+
+            if (isCloudMode && db && fbMod) {
+                try {
+                    const gRef = fbMod.doc(db, 'artifacts', appId, 'public', 'data', 'couples', activeRoomId, 'goals', id);
+                    await fbMod.setDoc(gRef, item, { merge: true });
+                } catch (e) {
+                    console.error('Cloud goal save error:', e);
+                }
+            }
+        }
+
+        async function removeGoalItem(goalId) {
+            allSavingsGoals = allSavingsGoals.filter(g => g.id !== goalId);
+            saveLocalState();
+            renderApp();
+
+            if (isCloudMode && db && fbMod) {
+                try {
+                    const gRef = fbMod.doc(db, 'artifacts', appId, 'public', 'data', 'couples', activeRoomId, 'goals', goalId);
+                    await fbMod.deleteDoc(gRef);
+                } catch (e) {
+                    console.error('Cloud goal delete error:', e);
+                }
+            }
+        }
+
+        // Firebase Cloud Sync Connection
+        async function connectFirebaseCloud() {
+            if (!activeFirebaseConfig || !activeFirebaseConfig.apiKey) {
+                isCloudMode = false;
+                updateSyncBadges();
+                return;
+            }
+            try {
+                const appMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+                const authMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+                const fsMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+
+                fbMod = fsMod;
+                const existingApps = appMod.getApps();
+                const fbApp = existingApps.length ? existingApps[0] : appMod.initializeApp(activeFirebaseConfig);
+                auth = authMod.getAuth(fbApp);
+                db = fsMod.getFirestore(fbApp);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await authMod.signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await authMod.signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                isCloudMode = true;
+                updateSyncBadges();
+                subscribeToCloudRoom();
+            } catch (err) {
+                console.error('Firebase init failed, staying in Device Mode:', err);
+                isCloudMode = false;
+                updateSyncBadges();
+            }
+        }
+
+        function subscribeToCloudRoom() {
+            if (!db || !fbMod) return;
+            if (unsubRoom) unsubRoom();
+            if (unsubTx) unsubTx();
+            if (unsubGoals) unsubGoals();
+
+            const roomRef = fbMod.doc(db, 'artifacts', appId, 'public', 'data', 'couples', activeRoomId);
+            unsubRoom = fbMod.onSnapshot(roomRef, async (snap) => {
+                if (snap.exists()) {
+                    const cloudRoom = snap.data();
+                    householdData = { ...createDefaultHousehold(), ...householdData, ...cloudRoom };
+                    saveLocalState();
+                    updateLockBadges();
+                    populateSettingsForm();
+                    renderApp();
+                } else {
+                    await fbMod.setDoc(roomRef, householdData, { merge: true });
+                }
+            }, (err) => console.error('Room snapshot error:', err));
+
+            const txCol = fbMod.collection(db, 'artifacts', appId, 'public', 'data', 'couples', activeRoomId, 'transactions');
+            unsubTx = fbMod.onSnapshot(txCol, async (snap) => {
+                if (!snap.empty) {
+                    const list = [];
+                    snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.updatedAt || 0) - (a.updatedAt || 0));
+                    allTransactions = list;
+                    saveLocalState();
+                    renderApp();
+                } else if (allTransactions.length > 0) {
+                    for (const tx of allTransactions) {
+                        const txRef = fbMod.doc(db, 'artifacts', appId, 'public', 'data', 'couples', activeRoomId, 'transactions', tx.id);
+                        await fbMod.setDoc(txRef, tx, { merge: true });
+                    }
+                }
+            }, (err) => console.error('Tx snapshot error:', err));
+
+            const goalsCol = fbMod.collection(db, 'artifacts', appId, 'public', 'data', 'couples', activeRoomId, 'goals');
+            unsubGoals = fbMod.onSnapshot(goalsCol, async (snap) => {
+                if (!snap.empty) {
+                    const list = [];
+                    snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    allSavingsGoals = list;
+                    saveLocalState();
+                    renderApp();
+                } else if (allSavingsGoals.length > 0) {
+                    for (const g of allSavingsGoals) {
+                        const gRef = fbMod.doc(db, 'artifacts', appId, 'public', 'data', 'couples', activeRoomId, 'goals', g.id);
+                        await fbMod.setDoc(gRef, g, { merge: true });
+                    }
+                }
+            }, (err) => console.error('Goals snapshot error:', err));
+        }
+
+        function updateSyncBadges() {
+            const gateDot = document.getElementById('gate-sync-dot');
+            const gateTxt = document.getElementById('gate-sync-text');
+            const setBadge = document.getElementById('sync-mode-badge');
+            const setDesc = document.getElementById('sync-status-desc');
+            const magicBtn = document.getElementById('share-magic-link-btn');
+            const modalActions = document.getElementById('cloud-connected-actions');
+
+            if (isCloudMode) {
+                if (gateDot) gateDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                if (gateTxt) gateTxt.textContent = '2-Phone Live Sync';
+                if (setBadge) {
+                    setBadge.textContent = 'Live Cloud Synced 🟢';
+                    setBadge.className = 'px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-black/30 text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400';
+                }
+                if (setDesc) setDesc.textContent = `Connected to vault "${activeRoomId}". Both iPhones update live.`;
+                if (magicBtn) magicBtn.classList.remove('hidden');
+                if (modalActions) modalActions.classList.remove('hidden');
+            } else {
+                if (gateDot) gateDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+                if (gateTxt) gateTxt.textContent = 'Device Mode';
+                if (setBadge) {
+                    setBadge.textContent = 'Device Mode (Not Synced)';
+                    setBadge.className = 'px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-black/30 text-[10px] font-extrabold text-amber-600 dark:text-amber-400';
+                }
+                if (setDesc) setDesc.textContent = 'Connect a free Firebase key (€0) so Othmane & Rada\'s iPhones sync in real time.';
+                if (magicBtn) magicBtn.classList.add('hidden');
+                if (modalActions) modalActions.classList.add('hidden');
+            }
+        }
+
+        // Profile Gate & Optional 4-Digit PIN Logic
+        function updateLockBadges() {
+            const pins = householdData?.pins || {};
+            ['shared', 'othmane', 'rada'].forEach(key => {
+                const hasPin = Boolean(pins[key] && pins[key].length === 4);
+                const gateBadge = document.getElementById(`${key}-lock-badge`);
+                const pillBadge = document.getElementById(`pill-lock-${key}`);
+                if (gateBadge) gateBadge.classList.toggle('hidden', !hasPin);
+                if (pillBadge) pillBadge.classList.toggle('hidden', !hasPin);
+            });
+        }
+
+        window.openProfileGate = () => {
+            cancelPinEntry();
+            updateLockBadges();
+            document.getElementById('main-app-view').classList.add('hidden');
+            document.getElementById('profile-gate-view').classList.remove('hidden');
+            safeIcons();
+        };
+
+        window.requestProfileAccess = (profileKey) => {
+            const pin = householdData?.pins?.[profileKey] || '';
+            if (pin && pin.length === 4) {
+                pendingPinProfile = profileKey;
+                currentPinBuffer = '';
+                document.getElementById('main-app-view').classList.add('hidden');
+                document.getElementById('profile-gate-view').classList.remove('hidden');
+                document.getElementById('profile-cards-container').classList.add('hidden');
+                document.getElementById('pin-entry-box').classList.remove('hidden');
+                const names = { shared: 'Shared Home PIN', othmane: 'Othmane PIN', rada: 'Rada PIN' };
+                document.getElementById('pin-target-label').textContent = names[profileKey] || 'Enter 4-Digit PIN';
+                document.getElementById('pin-error-msg').textContent = '';
+                renderPinDots();
+            } else {
+                activateProfile(profileKey);
+            }
+        };
+
+        window.cancelPinEntry = () => {
+            pendingPinProfile = null;
+            currentPinBuffer = '';
+            document.getElementById('pin-entry-box').classList.add('hidden');
+            document.getElementById('profile-cards-container').classList.remove('hidden');
+            renderPinDots();
+        };
+
+        function renderPinDots() {
+            const dots = document.querySelectorAll('#pin-dots span');
+            dots.forEach((dot, i) => {
+                if (i < currentPinBuffer.length) {
+                    dot.className = 'w-3.5 h-3.5 rounded-full bg-coral-500 scale-110 transition-all';
+                } else {
+                    dot.className = 'w-3.5 h-3.5 rounded-full bg-zinc-300 dark:bg-zinc-700 transition-all';
+                }
+            });
+        }
+
+        window.pressPinDigit = (digit) => {
+            if (!pendingPinProfile || currentPinBuffer.length >= 4) return;
+            currentPinBuffer += digit;
+            renderPinDots();
+
+            if (currentPinBuffer.length === 4) {
+                const expected = householdData?.pins?.[pendingPinProfile] || '';
+                if (currentPinBuffer === expected) {
+                    const target = pendingPinProfile;
+                    cancelPinEntry();
+                    activateProfile(target);
+                } else {
+                    document.getElementById('pin-error-msg').textContent = 'Wrong PIN — try again';
+                    setTimeout(() => {
+                        currentPinBuffer = '';
+                        renderPinDots();
+                    }, 350);
+                }
+            }
+        };
+
+        window.clearPinDigit = () => {
+            currentPinBuffer = currentPinBuffer.slice(0, -1);
+            document.getElementById('pin-error-msg').textContent = '';
+            renderPinDots();
+        };
+
+        function activateProfile(profileKey) {
+            activeProfile = profileKey;
+            document.getElementById('profile-gate-view').classList.add('hidden');
+            document.getElementById('main-app-view').classList.remove('hidden');
+
+            const meta = {
+                shared: { emoji: '💞', name: 'Shared', bg: 'bg-coral-500 text-white' },
+                othmane: { emoji: '😎', name: 'Othmane', bg: 'bg-[#18181B] text-white' },
+                rada: { emoji: '🎀', name: 'Rada', bg: 'bg-coral-500/15 text-coral-500' }
+            }[profileKey];
+
+            const topEmoji = document.getElementById('top-profile-emoji');
+            topEmoji.textContent = meta.emoji;
+            topEmoji.className = `w-7 h-7 rounded-full text-xs flex items-center justify-center ${meta.bg}`;
+            document.getElementById('top-profile-name').textContent = meta.name;
+
+            ['shared', 'othmane', 'rada'].forEach(k => {
+                const btn = document.getElementById(`profile-pill-${k}`);
+                if (!btn) return;
+                if (k === profileKey) {
+                    btn.className = 'py-2 rounded-full text-xs font-display font-bold bg-coral-500 text-white shadow-xs transition-all flex items-center justify-center gap-1';
+                } else {
+                    btn.className = 'py-2 rounded-full text-xs font-display font-bold text-muted hover:text-main transition-all flex items-center justify-center gap-1';
+                }
+            });
+
+            renderApp();
+        }
+
+        // Bottom Navigation Switcher
+        window.switchBottomNav = (tabName) => {
+            activeBottomTab = tabName;
+            ['home', 'budgets', 'plan', 'settings'].forEach(t => {
+                const sec = document.getElementById(`nav-section-${t}`);
+                const btn = document.getElementById(`dock-${t}`);
+                if (sec) sec.classList.toggle('hidden', t !== tabName);
+                if (btn) {
+                    const lbl = btn.querySelector('.dock-label');
+                    if (t === tabName) {
+                        btn.className = 'dock-btn flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#18181B] font-display font-bold text-xs transition-all';
+                        if (lbl) lbl.classList.remove('hidden');
+                    } else {
+                        btn.className = 'dock-btn flex items-center gap-1.5 p-2.5 rounded-full text-zinc-400 hover:text-white font-display font-bold text-xs transition-all';
+                        if (lbl) lbl.classList.add('hidden');
+                    }
+                }
+            });
+
+            if (tabName === 'plan') renderCategoryChart();
+            if (tabName === 'settings') populateSettingsForm();
+            safeIcons();
+        };
+
+        window.changeMonth = (delta) => {
+            selectedMonth += delta;
+            if (selectedMonth > 11) { selectedMonth = 0; selectedYear++; }
+            else if (selectedMonth < 0) { selectedMonth = 11; selectedYear--; }
+            renderApp();
+        };
+
+        // Main Render Orchestrator
+        function renderApp() {
+            if (!householdData) return;
+            const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const monthText = `${monthNames[selectedMonth]} ${selectedYear}`;
+            const mLbl = document.getElementById('current-month-label');
+            const bLbl = document.getElementById('bills-month-text');
+            if (mLbl) mLbl.textContent = monthText;
+            if (bLbl) bLbl.textContent = monthText;
+
+            const sym = householdData.currency || '€';
+            document.querySelectorAll('.currency-symbol').forEach(el => { el.textContent = sym; });
+
+            const monthKey = getSelectedMonthKey();
+            const salEntry = (householdData.monthlySalaries && householdData.monthlySalaries[monthKey]) || householdData.defaultSalaries || { othmane: 2200, rada: 2000, sharedOthmane: 1100, sharedRada: 1000 };
+            const poolAll = householdData.poolAllSalaries !== false;
+
+            const othSalary = Number(salEntry.othmane) || 0;
+            const radaSalary = Number(salEntry.rada) || 0;
+            const othToShared = poolAll ? othSalary : (Number(salEntry.sharedOthmane) || 0);
+            const radaToShared = poolAll ? radaSalary : (Number(salEntry.sharedRada) || 0);
+
+            const profileBudget = activeProfile === 'shared'
+                ? (othToShared + radaToShared)
+                : activeProfile === 'othmane'
+                    ? (poolAll ? othSalary : Math.max(0, othSalary - othToShared))
+                    : (poolAll ? radaSalary : Math.max(0, radaSalary - radaToShared));
+
+            const monthTx = allTransactions.filter(tx => (tx.date || '').startsWith(monthKey) && (tx.scope || 'shared') === activeProfile);
+            const totalSpent = monthTx.reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+            const leftToSpend = profileBudget - totalSpent;
+            const daysLeft = getDaysLeftInMonth();
+            const safePerDay = daysLeft > 0 ? Math.max(0, leftToSpend / daysLeft) : Math.max(0, leftToSpend);
+
+            const badgeMap = {
+                shared: '💞 Shared Home Profile',
+                othmane: '😎 Othmane Personal Profile',
+                rada: '🎀 Rada Personal Profile'
+            };
+            const titleMap = {
+                shared: 'Shared Budgets',
+                othmane: "Othmane's Budgets",
+                rada: "Rada's Budgets"
+            };
+            document.getElementById('hero-profile-badge').textContent = badgeMap[activeProfile];
+            document.getElementById('budgets-page-title').textContent = titleMap[activeProfile];
+
+            // Reference-style Hero: Large Total Spent on top + Left to Spend & Monthly Budget underneath
+            document.getElementById('hero-remaining-amount').textContent = formatMoney(totalSpent);
+            document.getElementById('stat-3-val').textContent = `${daysLeft} days left`;
+            const paceEl = document.getElementById('hero-daily-pace');
+            if (paceEl) {
+                paceEl.innerHTML = `Safe pace: <strong class="text-main">${formatMoney(safePerDay)}/day</strong> · <span id="stat-3-val">${daysLeft} days left</span>`;
+            }
+            document.getElementById('stat-1-val').textContent = formatMoney(leftToSpend);
+            document.getElementById('stat-2-label').textContent = activeProfile === 'shared' ? 'Shared budget' : 'Monthly budget';
+            document.getElementById('stat-2-val').textContent = formatMoney(profileBudget);
+
+            // Multi-colored category progress bar (reference style)
+            const multiBar = document.getElementById('multi-category-bar');
+            const cats = getProfileCategories(activeProfile);
+            if (multiBar) {
+                const barColors = ['bg-coral-500', 'bg-sky-500', 'bg-violet-500', 'bg-emerald-500', 'bg-amber-400', 'bg-rose-400'];
+                const denom = Math.max(profileBudget, totalSpent, 1);
+                const segments = cats.map((cat, idx) => {
+                    const cSpent = monthTx.filter(t => t.categoryId === cat.id).reduce((s, t) => s + Number(t.amount), 0);
+                    if (cSpent <= 0) return '';
+                    const pct = Math.max(2, (cSpent / denom) * 100);
+                    return `<div class="${barColors[idx % barColors.length]} h-full transition-all" style="width: ${pct}%" title="${cat.name}: ${formatMoney(cSpent)}"></div>`;
+                }).join('');
+                multiBar.innerHTML = segments || `<div class="bg-coral-500/30 h-full w-full"></div>`;
+            }
+
+            // Smart Context Card
+            const contextCard = document.getElementById('smart-context-card');
+            if (contextCard) {
+                if (activeProfile === 'shared') {
+                    contextCard.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-coral-500">Household Pool Breakdown</p>
+                                <p class="text-xs font-semibold text-main mt-0.5">Othmane (${formatMoney(othToShared)}) + Rada (${formatMoney(radaToShared)})</p>
+                            </div>
+                            <span class="text-xl">🐷💞</span>
+                        </div>
+                    `;
+                } else {
+                    const fullSal = activeProfile === 'othmane' ? othSalary : radaSalary;
+                    const sharedContrib = activeProfile === 'othmane' ? othToShared : radaToShared;
+                    contextCard.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-coral-500">Monthly Salary Split</p>
+                                <p class="text-xs font-semibold text-main mt-0.5">Salary ${formatMoney(fullSal)} · Shared Pool ${formatMoney(sharedContrib)}</p>
+                            </div>
+                            <span class="text-xl">${activeProfile === 'othmane' ? '😎' : '🎀'}</span>
+                        </div>
+                    `;
+                }
+            }
+
+            // Grouped Category Breakdown Card (Reference Style with Sub-items & "Left €...")
+            const snapEl = document.getElementById('home-budget-snapshot');
+            if (snapEl) {
+                snapEl.innerHTML = cats.slice(0, 4).map(cat => {
+                    const catTx = monthTx.filter(t => t.categoryId === cat.id);
+                    const spent = catTx.reduce((s, t) => s + Number(t.amount), 0);
+                    const limit = Number(cat.limit) || 0;
+                    const left = limit - spent;
+                    const pct = limit > 0 ? Math.min(100, Math.round((spent / limit) * 100)) : 0;
+                    const isOver = limit > 0 && spent > limit;
+
+                    const subRows = catTx.slice(0, 2).map(tx => `
+                        <div class="flex items-center justify-between text-[11px] pt-2">
+                            <span class="font-medium text-main truncate pr-2">${tx.title}</span>
+                            <div class="text-right shrink-0">
+                                <span class="font-bold text-main">${formatMoney(tx.amount)}</span>
+                                <span class="block text-[10px] text-muted">${tx.date || ''}</span>
+                            </div>
+                        </div>
+                    `).join('');
+
+                    return `
+                        <div onclick="openCategoryInspect('${cat.id}')" class="p-3.5 rounded-2xl bg-[var(--bg-canvas)] border border-subtle hover:border-coral-500 transition-all cursor-pointer">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-8 h-8 rounded-xl peach-banner flex items-center justify-center text-sm">${cat.emoji || '💳'}</span>
+                                    <span class="font-display font-bold text-xs text-main">${cat.name}</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-display font-extrabold text-xs ${isOver ? 'text-rose-500' : 'text-main'}">${formatMoney(spent)}</span>
+                                    <span class="block text-[10px] ${isOver ? 'text-rose-500 font-bold' : 'text-muted'}">${isOver ? 'Over ' + formatMoney(Math.abs(left)) : 'Left ' + formatMoney(left)}</span>
+                                </div>
+                            </div>
+                            <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                                <div class="h-full rounded-full ${isOver ? 'bg-rose-500' : 'bg-violet-500 dark:bg-coral-500'}" style="width: ${pct}%"></div>
+                            </div>
+                            ${subRows ? `<div class="mt-2 pt-1 border-t border-subtle/60 divide-y divide-subtle/40">${subRows}</div>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Recent Transactions Feed
+            const txListEl = document.getElementById('recent-transactions-list');
+            if (txListEl) {
+                if (monthTx.length === 0) {
+                    txListEl.innerHTML = `<p class="text-xs text-muted text-center py-5">No expenses logged here yet for ${monthText}.</p>`;
+                } else {
+                    txListEl.innerHTML = monthTx.slice(0, 12).map(tx => renderTransactionRow(tx)).join('');
+                }
+            }
+
+            renderCategoriesGrid();
+            renderBillsChecklist();
+            renderSavingsGoalsList();
+            if (activeBottomTab === 'plan') renderCategoryChart();
+            safeIcons();
+        }
+
+        // Quick 1-Tap Preset Expense Helper
+        window.quickPresetExpense = (catName, emoji) => {
+            const cats = getProfileCategories(activeProfile);
+            let match = cats.find(c => c.name.toLowerCase().includes(catName.toLowerCase().split(' ')[0]));
+            if (!match && cats.length > 0) match = cats[0];
+            openTransactionModal(null, match ? match.id : null);
+            const titleInput = document.getElementById('tx-title');
+            if (titleInput && !titleInput.value) {
+                titleInput.placeholder = `e.g., ${catName} (${emoji})`;
+            }
+        };
+
+        function renderTransactionRow(tx) {
+            const cats = getProfileCategories(tx.scope || activeProfile);
+            const cat = cats.find(c => c.id === tx.categoryId) || { emoji: '💳', name: 'Expense' };
+            return `
+                <div class="py-3 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-2xl peach-banner flex items-center justify-center text-base shrink-0">
+                            ${cat.emoji || '💳'}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-display font-bold text-xs text-main truncate">${tx.title}</p>
+                            <p class="text-[10px] text-muted">${cat.name} · ${tx.date || ''}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <span class="font-display font-extrabold text-xs text-main">${formatMoney(tx.amount)}</span>
+                        <button onclick="openTransactionModal('${tx.id}')" class="p-1.5 text-muted hover:text-coral-500" aria-label="Edit">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="deleteTransaction('${tx.id}')" class="p-1.5 text-muted hover:text-rose-500" aria-label="Delete">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Budgets Grid Renderer
+        window.renderCategoriesGrid = () => {
+            const grid = document.getElementById('categories-grid');
+            if (!grid || !householdData) return;
+            const query = (document.getElementById('category-search-input')?.value || '').trim().toLowerCase();
+            const monthKey = getSelectedMonthKey();
+            const monthTx = allTransactions.filter(tx => (tx.date || '').startsWith(monthKey) && (tx.scope || 'shared') === activeProfile);
+
+            const cats = getProfileCategories(activeProfile).filter(c => c.name.toLowerCase().includes(query));
+            if (cats.length === 0) {
+                grid.innerHTML = `<div class="col-span-2 text-center py-8 text-xs text-muted">No matching categories found.</div>`;
+                return;
+            }
+
+            grid.innerHTML = cats.map(cat => {
+                const spent = monthTx.filter(t => t.categoryId === cat.id).reduce((s, t) => s + Number(t.amount), 0);
+                const limit = Number(cat.limit) || 0;
+                const left = limit - spent;
+                const pct = limit > 0 ? Math.min(100, Math.round((spent / limit) * 100)) : 0;
+                const isOver = limit > 0 && spent > limit;
+
+                return `
+                    <button onclick="openCategoryInspect('${cat.id}')" class="soft-card p-4 text-left hover:border-coral-500 active:scale-[0.98] transition-all flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-2xl peach-banner flex items-center justify-center text-lg">
+                                ${cat.emoji || '💳'}
+                            </div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isOver ? 'bg-rose-500/15 text-rose-500' : 'bg-coral-500/10 text-coral-500'}">
+                                ${pct}%
+                            </span>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-extrabold text-sm text-main truncate">${cat.name}</h4>
+                            <p class="font-display font-extrabold text-base mt-0.5 ${isOver ? 'text-rose-500' : 'text-main'}">
+                                ${formatMoney(left)} <span class="text-[10px] font-normal text-muted">left</span>
+                            </p>
+                            <div class="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden mt-2">
+                                <div class="h-full rounded-full ${isOver ? 'bg-rose-500' : 'bg-coral-500'}" style="width: ${pct}%"></div>
+                            </div>
+                            <p class="text-[10px] text-muted mt-1.5">${formatMoney(spent)} of ${formatMoney(limit)}</p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        };
+
+        // Monthly Bills Checklist Renderer & Actions
+        function renderBillsChecklist() {
+            const container = document.getElementById('bills-checklist-container');
+            if (!container || !householdData) return;
+            const billsMap = householdData.recurringBills || { shared: [], othmane: [], rada: [] };
+            const bills = billsMap[activeProfile] || [];
+            const monthKey = getSelectedMonthKey();
+
+            if (bills.length === 0) {
+                container.innerHTML = `<p class="text-xs text-muted text-center py-5">No recurring bills added for this profile yet.</p>`;
+                return;
+            }
+
+            container.innerHTML = bills.map(bill => {
+                const isPaid = Boolean(bill.paidMonths && bill.paidMonths[monthKey]);
+                return `
+                    <div class="py-3 flex items-center justify-between gap-2">
+                        <button onclick="toggleBillPaid('${bill.id}')" class="flex items-center gap-3 text-left flex-1 min-w-0">
+                            <div class="w-6 h-6 rounded-full flex items-center justify-center border ${isPaid ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-zinc-300 dark:border-zinc-700 text-transparent'} transition-colors shrink-0">
+                                <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="font-display font-bold text-xs ${isPaid ? 'line-through text-muted' : 'text-main'} truncate">${bill.name}</p>
+                                <p class="text-[10px] text-muted">Due day ${bill.dueDay || 1} · ${isPaid ? 'Paid ✅' : 'Unpaid'}</p>
+                            </div>
+                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="font-display font-extrabold text-xs text-main">${formatMoney(bill.amount)}</span>
+                            <button onclick="deleteBill('${bill.id}')" class="p-1.5 text-muted hover:text-rose-500" aria-label="Delete bill">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.openAddBillModal = () => {
+            document.getElementById('bill-form').reset();
+            document.getElementById('bill-modal').classList.remove('hidden');
+        };
+
+        document.getElementById('bill-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('bill-name').value.trim();
+            const amount = parseFloat(document.getElementById('bill-amount').value) || 0;
+            const dueDay = parseInt(document.getElementById('bill-due-day').value, 10) || 1;
+            const billsMap = householdData.recurringBills || { shared: [], othmane: [], rada: [] };
+            const list = [...(billsMap[activeProfile] || [])];
+            list.push({ id: 'bill_' + Date.now(), name, amount, dueDay, paidMonths: {} });
+            await updateRoomDoc({
+                recurringBills: { ...billsMap, [activeProfile]: list }
+            });
+            closeModal('bill-modal');
+            showToast('Monthly bill added! 📅');
+        });
+
+        window.toggleBillPaid = async (billId) => {
+            const monthKey = getSelectedMonthKey();
+            const billsMap = householdData.recurringBills || { shared: [], othmane: [], rada: [] };
+            const list = (billsMap[activeProfile] || []).map(b => {
+                if (b.id !== billId) return b;
+                const paidMonths = { ...(b.paidMonths || {}) };
+                paidMonths[monthKey] = !paidMonths[monthKey];
+                return { ...b, paidMonths };
+            });
+            await updateRoomDoc({
+                recurringBills: { ...billsMap, [activeProfile]: list }
+            });
+        };
+
+        window.deleteBill = async (billId) => {
+            const ok = await customConfirm('Remove Bill?', 'Delete this recurring bill from your checklist?');
+            if (!ok) return;
+            const billsMap = householdData.recurringBills || { shared: [], othmane: [], rada: [] };
+            const list = (billsMap[activeProfile] || []).filter(b => b.id !== billId);
+            await updateRoomDoc({
+                recurringBills: { ...billsMap, [activeProfile]: list }
+            });
+            showToast('Bill removed.');
+        };
+
+        // Savings Goals Renderer
+        function renderSavingsGoalsList() {
+            const listEl = document.getElementById('savings-goals-list');
+            if (!listEl) return;
+            const goals = allSavingsGoals.filter(g => (g.owner || 'shared') === activeProfile);
+
+            if (goals.length === 0) {
+                listEl.innerHTML = `<div class="soft-card p-5 text-center text-xs text-muted">No savings goals yet. Tap <strong>+ New Goal</strong> to start saving!</div>`;
+                return;
+            }
+
+            listEl.innerHTML = goals.map(g => {
+                const target = Math.max(1, Number(g.targetAmount) || 1);
+                const current = Number(g.currentAmount) || 0;
+                const pct = Math.min(100, Math.round((current / target) * 100));
+                return `
+                    <div class="soft-card p-4 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h4 class="font-display font-extrabold text-sm text-main">${g.name}</h4>
+                                <p class="text-xs text-muted">${formatMoney(current)} saved of ${formatMoney(target)} (${pct}%)</p>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button onclick="openSavingsGoalModal('${g.id}')" class="p-1.5 text-muted hover:text-coral-500">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button onclick="deleteSavingsGoal('${g.id}')" class="p-1.5 text-muted hover:text-rose-500">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+                            <div class="h-full rounded-full bg-coral-500 transition-all" style="width: ${pct}%"></div>
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                            <button onclick="quickAddGoal('${g.id}', 50)" class="px-3 py-1 rounded-full peach-banner text-coral-600 dark:text-coral-400 font-display font-bold text-[11px]">+${formatMoney(50)}</button>
+                            <button onclick="quickAddGoal('${g.id}', 100)" class="px-3 py-1 rounded-full peach-banner text-coral-600 dark:text-coral-400 font-display font-bold text-[11px]">+${formatMoney(100)}</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Category Bar Chart Renderer
+        function renderCategoryChart() {
+            const canvas = document.getElementById('category-bar-chart');
+            if (!canvas || typeof Chart === 'undefined' || !householdData) return;
+
+            const monthKey = getSelectedMonthKey();
+            const monthTx = allTransactions.filter(tx => (tx.date || '').startsWith(monthKey) && (tx.scope || 'shared') === activeProfile);
+            const cats = getProfileCategories(activeProfile);
+
+            const labels = cats.map(c => c.name);
+            const data = cats.map(c => monthTx.filter(t => t.categoryId === c.id).reduce((s, t) => s + Number(t.amount), 0));
+
+            if (categoryChartInstance) {
+                categoryChartInstance.destroy();
+            }
+
+            const isDark = document.documentElement.classList.contains('dark');
+            categoryChartInstance = new Chart(canvas.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'Spent',
+                        data,
+                        backgroundColor: '#F96832',
+                        borderRadius: 10,
+                        barThickness: 22
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: isDark ? '#9CA3AF' : '#71717A', font: { size: 10, weight: '600' } }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: isDark ? '#25252C' : '#ECECF0' },
+                            ticks: { color: isDark ? '#9CA3AF' : '#71717A', font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Modals & Expense Form Logic
+        window.closeModal = (id) => {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        };
+
+        window.syncModalCategoryList = () => {
+            const scopeEl = document.querySelector('input[name="tx-scope"]:checked');
+            const scope = scopeEl ? scopeEl.value : activeProfile;
+            const select = document.getElementById('tx-category');
+            if (!select) return;
+            const cats = getProfileCategories(scope);
+            select.innerHTML = cats.map(c => `<option value="${c.id}">${c.emoji || '💳'} ${c.name}</option>`).join('');
+        };
+
+        window.openTransactionModal = (txId = null, preselectCatId = null) => {
+            const form = document.getElementById('transaction-form');
+            form.reset();
+
+            if (txId) {
+                const tx = allTransactions.find(t => t.id === txId);
+                if (!tx) return;
+                document.getElementById('tx-modal-title').textContent = 'Edit Expense 🧾';
+                document.getElementById('tx-id').value = tx.id;
+                const radio = document.querySelector(`input[name="tx-scope"][value="${tx.scope || 'shared'}"]`);
+                if (radio) radio.checked = true;
+                syncModalCategoryList();
+                document.getElementById('tx-amount').value = tx.amount;
+                document.getElementById('tx-title').value = tx.title;
+                document.getElementById('tx-category').value = tx.categoryId;
+                document.getElementById('tx-date').value = tx.date;
+            } else {
+                document.getElementById('tx-modal-title').textContent = 'Add Expense 🧾';
+                document.getElementById('tx-id').value = '';
+                const radio = document.querySelector(`input[name="tx-scope"][value="${activeProfile}"]`);
+                if (radio) radio.checked = true;
+                syncModalCategoryList();
+                if (preselectCatId) {
+                    document.getElementById('tx-category').value = preselectCatId;
+                }
+                const now = new Date();
+                const defaultDate = (now.getFullYear() === selectedYear && now.getMonth() === selectedMonth)
+                    ? now.toISOString().slice(0, 10)
+                    : `${getSelectedMonthKey()}-01`;
+                document.getElementById('tx-date').value = defaultDate;
+            }
+
+            document.getElementById('transaction-modal').classList.remove('hidden');
+        };
+
+        document.getElementById('transaction-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const txId = document.getElementById('tx-id').value || null;
+            const scopeEl = document.querySelector('input[name="tx-scope"]:checked');
+            const scope = scopeEl ? scopeEl.value : activeProfile;
+            const amount = parseFloat(document.getElementById('tx-amount').value) || 0;
+            const title = document.getElementById('tx-title').value.trim();
+            const categoryId = document.getElementById('tx-category').value;
+            const date = document.getElementById('tx-date').value;
+            const isRecurring = document.getElementById('tx-recurring')?.checked;
+
+            await saveTxItem(txId, { scope, amount, title, categoryId, date });
+
+            if (isRecurring && !txId) {
+                const billsMap = householdData.recurringBills || { shared: [], othmane: [], rada: [] };
+                const list = [...(billsMap[scope] || [])];
+                const dueDay = parseInt((date || '').split('-')[2], 10) || 1;
+                const monthKey = (date || getSelectedMonthKey()).slice(0, 7);
+                list.push({
+                    id: 'bill_' + Date.now(),
+                    name: title,
+                    amount,
+                    dueDay,
+                    paidMonths: { [monthKey]: true }
+                });
+                await updateRoomDoc({ recurringBills: { ...billsMap, [scope]: list } });
+            }
+
+            closeModal('transaction-modal');
+            showToast(isCloudMode ? 'Saved & synced to both phones! 🟢' : 'Saved locally! ✅');
+        });
+        // Backup Export / Import Helpers (Never loses data)
+        window.exportBackupJson = () => {
+            const bundle = {
+                app: 'BrokeTogether',
+                roomId: activeRoomId,
+                exportedAt: new Date().toISOString(),
+                householdData,
+                allTransactions,
+                allSavingsGoals
+            };
+            const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `broketogether-backup-${getSelectedMonthKey()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup file downloaded! 💾');
+        };
+
+        window.importBackupJson = async (event) => {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                if (parsed.householdData) householdData = { ...createDefaultHousehold(), ...parsed.householdData };
+                if (Array.isArray(parsed.allTransactions)) allTransactions = parsed.allTransactions;
+                if (Array.isArray(parsed.allSavingsGoals)) allSavingsGoals = parsed.allSavingsGoals;
+                saveLocalState();
+                await pushAllLocalToCloud();
+                populateSettingsForm();
+                renderApp();
+                showToast('Backup restored & synced! 🎉');
+            } catch (err) {
+                showToast('Invalid backup file.');
+            }
+            event.target.value = '';
+        };
+
+        // Salaries & Shared Pool Modal
+        window.toggleContributionFields = () => {
+            const poolAll = document.getElementById('salary-pool-all').checked;
+            document.getElementById('custom-contribution-fields').classList.toggle('hidden', poolAll);
+        };
+
+        window.openSalaryModal = () => {
+            const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            document.getElementById('salary-modal-month').textContent = `${monthNames[selectedMonth]} ${selectedYear}`;
+            const monthKey = getSelectedMonthKey();
+            const entry = (householdData.monthlySalaries && householdData.monthlySalaries[monthKey]) || householdData.defaultSalaries || { othmane: 2200, rada: 2000, sharedOthmane: 1100, sharedRada: 1000 };
+            document.getElementById('salary-input-othmane').value = entry.othmane ?? 2200;
+            document.getElementById('salary-input-rada').value = entry.rada ?? 2000;
+            document.getElementById('contrib-input-othmane').value = entry.sharedOthmane ?? 1100;
+            document.getElementById('contrib-input-rada').value = entry.sharedRada ?? 1000;
+            document.getElementById('salary-pool-all').checked = householdData.poolAllSalaries !== false;
+            toggleContributionFields();
+            document.getElementById('salary-modal').classList.remove('hidden');
+        };
+
+        document.getElementById('salary-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const othmane = parseFloat(document.getElementById('salary-input-othmane').value) || 0;
+            const rada = parseFloat(document.getElementById('salary-input-rada').value) || 0;
+            const sharedOthmane = parseFloat(document.getElementById('contrib-input-othmane').value) || 0;
+            const sharedRada = parseFloat(document.getElementById('contrib-input-rada').value) || 0;
+            const poolAll = document.getElementById('salary-pool-all').checked;
+            const applyDefault = document.getElementById('salary-apply-default').checked;
+
+            const monthKey = getSelectedMonthKey();
+            const record = { othmane, rada, sharedOthmane, sharedRada };
+            const monthlySalaries = { ...(householdData.monthlySalaries || {}), [monthKey]: record };
+            const patch = { poolAllSalaries: poolAll, monthlySalaries };
+            if (applyDefault) patch.defaultSalaries = record;
+
+            await updateRoomDoc(patch);
+            closeModal('salary-modal');
+            showToast('Salaries updated! 💸');
+        });
+
+        // Category Inspect & Manage Modals
+        window.openCategoryInspect = (catId) => {
+            inspectedCategoryId = catId;
+            const cats = getProfileCategories(activeProfile);
+            const cat = cats.find(c => c.id === catId);
+            if (!cat) return;
+
+            const monthKey = getSelectedMonthKey();
+            const catTx = allTransactions.filter(tx => (tx.date || '').startsWith(monthKey) && (tx.scope || 'shared') === activeProfile && tx.categoryId === catId);
+            const spent = catTx.reduce((s, t) => s + Number(t.amount), 0);
+
+            document.getElementById('inspect-cat-emoji').textContent = cat.emoji || '💳';
+            document.getElementById('inspect-cat-name').textContent = cat.name;
+            document.getElementById('inspect-cat-sub').textContent = `${formatMoney(spent)} spent of ${formatMoney(cat.limit)}`;
+            document.getElementById('inspect-limit-input').value = cat.limit;
+
+            const listEl = document.getElementById('inspect-tx-list');
+            if (catTx.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-muted text-center py-6">No expenses in this category yet.</p>`;
+            } else {
+                listEl.innerHTML = catTx.map(tx => renderTransactionRow(tx)).join('');
+            }
+
+            document.getElementById('category-inspect-modal').classList.remove('hidden');
+            safeIcons();
+        };
+
+        window.saveInspectedLimit = async () => {
+            if (!inspectedCategoryId) return;
+            const newLimit = parseFloat(document.getElementById('inspect-limit-input').value) || 0;
+            const cats = [...getProfileCategories(activeProfile)];
+            const target = cats.find(c => c.id === inspectedCategoryId);
+            if (target) target.limit = newLimit;
+
+            const updatedCats = {
+                shared: getProfileCategories('shared'),
+                othmane: getProfileCategories('othmane'),
+                rada: getProfileCategories('rada'),
+                [activeProfile]: cats
+            };
+            await updateRoomDoc({ profileCategories: updatedCats });
+            closeModal('category-inspect-modal');
+            showToast('Budget limit updated! ✅');
+        };
+
+        window.quickAddForInspectedCategory = () => {
+            const catId = inspectedCategoryId;
+            closeModal('category-inspect-modal');
+            openTransactionModal(null, catId);
+        };
+
+        window.openCategoryModal = () => {
+            renderModalCategoriesEditor();
+            document.getElementById('category-modal').classList.remove('hidden');
+            safeIcons();
+        };
+
+        function renderModalCategoriesEditor() {
+            const container = document.getElementById('modal-categories-editor');
+            if (!container) return;
+            const cats = getProfileCategories(activeProfile);
+            container.innerHTML = cats.map(c => `
+                <div class="p-3 rounded-2xl soft-card flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-base">${c.emoji || '💳'}</span>
+                        <span class="text-xs font-bold text-main truncate">${c.name}</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-xs text-muted font-bold">${formatMoney(c.limit)}</span>
+                        ${cats.length > 1 ? `<button type="button" onclick="deleteCategory('${c.id}')" class="p-1 text-muted hover:text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.deleteCategory = async (catId) => {
+            const cats = getProfileCategories(activeProfile).filter(c => c.id !== catId);
+            const updatedCats = {
+                shared: getProfileCategories('shared'),
+                othmane: getProfileCategories('othmane'),
+                rada: getProfileCategories('rada'),
+                [activeProfile]: cats
+            };
+            await updateRoomDoc({ profileCategories: updatedCats });
+            renderModalCategoriesEditor();
+            safeIcons();
+            showToast('Category removed.');
+        };
+
+        document.getElementById('add-category-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const emoji = document.getElementById('new-cat-emoji').value;
+            const name = document.getElementById('new-cat-name').value.trim();
+            const limit = parseFloat(document.getElementById('new-cat-limit').value) || 0;
+            const cats = [...getProfileCategories(activeProfile), {
+                id: 'cat_' + Date.now(),
+                name,
+                limit,
+                emoji
+            }];
+            const updatedCats = {
+                shared: getProfileCategories('shared'),
+                othmane: getProfileCategories('othmane'),
+                rada: getProfileCategories('rada'),
+                [activeProfile]: cats
+            };
+            await updateRoomDoc({ profileCategories: updatedCats });
+            document.getElementById('add-category-form').reset();
+            renderModalCategoriesEditor();
+            safeIcons();
+            showToast('New category created! 🎉');
+        });
+
+        // Savings Goals Modal & Actions
+        window.openSavingsGoalModal = (goalId = null) => {
+            document.getElementById('savings-goal-form').reset();
+            if (goalId) {
+                const g = allSavingsGoals.find(x => x.id === goalId);
+                if (!g) return;
+                document.getElementById('goal-modal-title').textContent = 'Edit Savings Goal 🎯';
+                document.getElementById('goal-id').value = g.id;
+                document.getElementById('goal-owner').value = g.owner || 'shared';
+                document.getElementById('goal-name').value = g.name;
+                document.getElementById('goal-target').value = g.targetAmount;
+                document.getElementById('goal-current').value = g.currentAmount;
+            } else {
+                document.getElementById('goal-modal-title').textContent = 'New Savings Goal 🎯';
+                document.getElementById('goal-id').value = '';
+                document.getElementById('goal-owner').value = activeProfile;
+            }
+            document.getElementById('savings-goal-modal').classList.remove('hidden');
+        };
+
+        document.getElementById('savings-goal-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const goalId = document.getElementById('goal-id').value || null;
+            const owner = document.getElementById('goal-owner').value;
+            const name = document.getElementById('goal-name').value.trim();
+            const targetAmount = parseFloat(document.getElementById('goal-target').value) || 1;
+            const currentAmount = parseFloat(document.getElementById('goal-current').value) || 0;
+            await saveGoalItem(goalId, { owner, name, targetAmount, currentAmount });
+            closeModal('savings-goal-modal');
+            showToast('Savings goal saved! 🎯');
+        });
+
+        window.quickAddGoal = async (goalId, delta) => {
+            const g = allSavingsGoals.find(x => x.id === goalId);
+            if (!g) return;
+            await saveGoalItem(goalId, { currentAmount: (Number(g.currentAmount) || 0) + delta });
+            showToast(`+${formatMoney(delta)} added to ${g.name}! 🐷`);
+        };
+
+        window.deleteSavingsGoal = async (goalId) => {
+            const ok = await customConfirm('Delete Goal?', 'Remove this savings goal?');
+            if (!ok) return;
+            await removeGoalItem(goalId);
+            showToast('Goal deleted.');
+        };
+
+        // Settings Form & PINs
+        function populateSettingsForm() {
+            if (!householdData) return;
+            document.getElementById('settings-currency').value = householdData.currency || '€';
+            const pins = householdData.pins || {};
+            document.getElementById('settings-pin-shared').value = pins.shared || '';
+            document.getElementById('settings-pin-othmane').value = pins.othmane || '';
+            document.getElementById('settings-pin-rada').value = pins.rada || '';
+            updateSyncBadges();
+        }
+
+        document.getElementById('settings-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const currency = document.getElementById('settings-currency').value;
+            const cleanPin = (val) => val.replace(/\D/g, '').slice(0, 4);
+            const pinShared = cleanPin(document.getElementById('settings-pin-shared').value);
+            const pinOthmane = cleanPin(document.getElementById('settings-pin-othmane').value);
+            const pinRada = cleanPin(document.getElementById('settings-pin-rada').value);
+
+            for (const [label, p] of [['Shared Home', pinShared], ['Othmane', pinOthmane], ['Rada', pinRada]]) {
+                if (p.length > 0 && p.length < 4) {
+                    showToast(`${label} PIN must be 4 digits (or empty).`);
+                    return;
+                }
+            }
+
+            await updateRoomDoc({
+                currency,
+                pins: { shared: pinShared, othmane: pinOthmane, rada: pinRada }
+            });
+            showToast('Settings & PINs saved! 🔒');
+        });
+
+        // 2-Phone Cloud Sync Setup & Magic Link
+        function parseFirebaseConfigInput(rawText) {
+            const text = (rawText || '').trim();
+            if (!text) return null;
+            try {
+                const direct = JSON.parse(text);
+                if (direct && direct.apiKey) return direct;
+            } catch (e) {}
+
+            const cfg = {};
+            const keys = ['apiKey', 'authDomain', 'databaseURL', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'];
+            keys.forEach(k => {
+                const regex = new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`);
+                const match = text.match(regex);
+                if (match && match[1]) cfg[k] = match[1].trim();
+            });
+            return cfg.apiKey ? cfg : null;
+        }
+
+        window.openCloudSetupModal = () => {
+            document.getElementById('cloud-room-input').value = activeRoomId;
+            if (activeFirebaseConfig) {
+                document.getElementById('firebase-snippet-input').value = JSON.stringify(activeFirebaseConfig, null, 2);
+            }
+            updateSyncBadges();
+            document.getElementById('cloud-setup-modal').classList.remove('hidden');
+        };
+
+        document.getElementById('cloud-setup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const newRoom = (document.getElementById('cloud-room-input').value || 'OTHMANE-RADA-VAULT').trim().toUpperCase().replace(/[^A-Z0-9-_]/g, '-');
+            const rawSnippet = document.getElementById('firebase-snippet-input').value;
+            const parsedCfg = parseFirebaseConfigInput(rawSnippet);
+
+            if (!parsedCfg || !parsedCfg.apiKey) {
+                showToast('Could not find apiKey — paste the full firebaseConfig.');
+                return;
+            }
+
+            activeRoomId = newRoom || 'OTHMANE-RADA-VAULT';
+            activeFirebaseConfig = parsedCfg;
+            safeSetStorage('bt_active_room', activeRoomId);
+            safeSetStorage('bt_firebase_cfg', JSON.stringify(parsedCfg));
+            saveLocalState();
+
+            closeModal('cloud-setup-modal');
+            showToast('Connecting 2-Phone Live Sync...');
+            await connectFirebaseCloud();
+            if (isCloudMode) {
+                await updateRoomDoc({});
+                for (const tx of allTransactions) await saveTxItem(tx.id, tx);
+                for (const g of allSavingsGoals) await saveGoalItem(g.id, g);
+                showToast('2-Phone Live Sync Connected! 🟢');
+            }
+        });
+
+        window.shareMagicSyncLink = async () => {
+            if (!activeFirebaseConfig) return;
+            const payload = btoa(JSON.stringify({ room: activeRoomId, cfg: activeFirebaseConfig }));
+            const baseUrl = window.location.origin + window.location.pathname;
+            const magicUrl = `${baseUrl}#sync=${encodeURIComponent(payload)}`;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'BrokeTogether 🐷💞 — Othmane & Rada',
+                        text: 'Tap this Magic Sync Link in Safari and choose Share → Add to Home Screen!',
+                        url: magicUrl
+                    });
+                    return;
+                } catch (e) {}
+            }
+
+            const tmp = document.createElement('textarea');
+            tmp.value = magicUrl;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            document.body.removeChild(tmp);
+            showToast('Magic Sync Link copied! Paste it to Rada 💌');
+        };
+
+        window.disconnectCloudSync = () => {
+            if (unsubRoom) unsubRoom();
+            if (unsubTx) unsubTx();
+            if (unsubGoals) unsubGoals();
+            safeRemoveStorage('bt_firebase_cfg');
+            activeFirebaseConfig = null;
+            isCloudMode = false;
+            updateSyncBadges();
+            closeModal('cloud-setup-modal');
+            showToast('Switched to Device Mode.');
+        };
+
+        // App Bootstrap
+        async function boot() {
+            applyTheme(safeGetStorage('bt_theme', 'light'));
+            loadLocalState();
+            updateLockBadges();
+            populateSettingsForm();
+
+            setTimeout(() => {
+                document.getElementById('loading-screen').classList.add('hidden');
+                openProfileGate();
+            }, 350);
+
+            if (activeFirebaseConfig) {
+                connectFirebaseCloud();
+            } else {
+                updateSyncBadges();
+            }
+        }
+
+        boot();
+    </script>
+</body>
+</html>
